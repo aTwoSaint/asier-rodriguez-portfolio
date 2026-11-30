@@ -12,6 +12,21 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Bodoni Moda Opening";
+    src: url("../fonts/bodoni-moda-opening-normal.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Bodoni Moda Opening";
+    src: url("../fonts/bodoni-moda-opening-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+}
+
 :root {
     color-scheme: light;
     --paper: #f4f3ec;
@@ -229,46 +244,175 @@ button { font: inherit; }
     gap: .75rem 1rem;
 }
 
-.opening {
+.opening { background: #080919; }
+
+.opening-stage {
+    --journey: 0;
     display: grid;
     place-items: center;
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
     padding: 2rem var(--gutter);
+    overflow: hidden;
     overflow: clip;
-    background: var(--opening);
-    color: #1b2117;
+    background: radial-gradient(ellipse at 50% 57%, #1a1940 0%, #0b1026 56%, #070818 100%);
+    color: #f1eaff;
+}
+
+.opening[data-journey] { min-height: 238svh; }
+
+.opening[data-journey] .opening-stage {
+    position: sticky;
+    top: 0;
+}
+
+.opening-nebula,
+.opening-dust,
+.opening-gate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.opening-nebula {
+    object-fit: cover;
+    object-position: 51% 52%;
+    opacity: clamp(.24, calc((var(--journey) - .08) * 1.8 + .24), 1);
+    transform: translate3d(calc(var(--journey) * 3%), calc(var(--journey) * -8%), 0)
+        scale(calc(1.12 + var(--journey) * .49));
+    transform-origin: 50% 48%;
+}
+
+.opening-dust { z-index: 1; }
+
+.opening-orbit {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    width: min(105vw, 90rem);
+    aspect-ratio: 2.4;
+    border: 1px solid #b9acff9c;
+    border-radius: 50%;
+    box-shadow: 0 0 1rem #a69bff70, inset 0 0 1rem #7974f553;
+    opacity: clamp(0, calc((var(--journey) - .24) * 2.5), .82);
+    transform: translate(-50%, -50%) rotate(calc(-19deg + var(--journey) * 11deg))
+        scale(calc(.32 + var(--journey) * 1.48));
+    pointer-events: none;
+}
+
+.opening-orbit::before,
+.opening-orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #a1e7d471;
+    border-radius: 50%;
+}
+
+.opening-orbit::before { inset: 11% 5.5%; }
+.opening-orbit::after { inset: -10% -6%; border-color: #c0abf857; }
+
+.opening-beacon {
+    position: absolute;
+    top: 52%;
+    left: 51%;
+    width: clamp(11rem, 36vw, 37rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, #effffa 0 1%, #d3ffed8c 2.5%,
+        #83e3c453 5%, #589aa335 14%, #7166a724 27%, transparent 60%);
+    opacity: clamp(0, calc((var(--journey) - .43) * 2.65), .88);
+    transform: translate(-50%, -50%) scale(calc(.3 + var(--journey) * 1.12));
+    pointer-events: none;
+}
+
+.opening-beacon::before,
+.opening-beacon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.opening-beacon::before {
+    width: 73%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e1ffee9c, transparent);
+}
+
+.opening-beacon::after {
+    width: 1px;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, #d9ffea94, transparent);
 }
 
 .opening h1 {
-    width: max-content;
+    z-index: 2;
     max-width: 100%;
-    margin-block: -.06em 0;
-    font-size: min(18.1vw, 30svh, 18rem);
-    font-weight: 780;
-    line-height: .79;
-    letter-spacing: -.073em;
+    margin-block: -.12em .04em;
+    font: 500 min(16.2vw, 25svh, 15rem) / .85 "Bodoni Moda Opening", Georgia, serif;
+    letter-spacing: -.045em;
     text-align: center;
+    filter: drop-shadow(0 0 .06em #d6b7ff99) drop-shadow(0 .027em .18em #7855dc9c);
 }
 
-.opening h1 span { display: block; }
+.opening-word {
+    display: block;
+    white-space: nowrap;
+}
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .opening { view-timeline-name: --opening-view; }
+.opening-first {
+    font-size: .79em;
+    font-style: italic;
+    line-height: .94;
+}
 
-        .opening h1 {
-            animation: opening-lift linear both;
-            animation-timeline: --opening-view;
-            animation-range: exit 0% exit 100%;
-        }
+.opening-last { padding: .05em .04em .13em .02em; }
+
+.opening-word:not([data-lettered]), .opening-ink {
+    color: #eadfff;
+}
+
+@supports (background-clip: text) {
+    .opening-word:not([data-lettered]), .opening-ink {
+        background: linear-gradient(166deg, #fbf1ff 9%, #fff2fa 29%, #bba5ed 45%,
+            #9c84d2 52%, #e2edff 64%, #a2bbea 78%, #ffe8f5 94%);
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: .003em #fff7ffb5;
     }
 }
 
-@keyframes opening-lift {
-    to { transform: translateY(-12%) scale(1.08); }
+.opening-letter {
+    --flight: clamp(0, calc((var(--journey) - .08 - var(--glyph) * .014) * 3.05), 1);
+    display: inline-block;
+    opacity: calc(1 - var(--flight));
+    transform: translate3d(calc(var(--side) * var(--flight) * .83em),
+        calc(var(--flight) * (-.64em + var(--rise) * .37em)), 0)
+        rotate(calc(var(--side) * var(--flight) * 18deg)) scale(calc(1 + var(--flight) * .46));
 }
 
+.opening-ink { display: inline-block; padding: .12em .06em; margin: -.12em -.06em; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .opening[data-journey] .opening-ink {
+        animation: opening-ink-in .98s cubic-bezier(.2,.7,.24,1) both;
+        animation-delay: calc(var(--glyph) * 55ms);
+    }
+}
+
+@keyframes opening-ink-in {
+    from { opacity: .24; transform: translateY(.16em) rotate(-5deg) scale(.97); }
+}
+
+.opening-gate {
+    z-index: 3;
+    background: #101911;
+    opacity: clamp(0, calc((var(--journey) - .82) * 5.56), 1);
+}
 .title-period { color: var(--green); }
 
 .lab {
@@ -1184,7 +1328,17 @@ button { font: inherit; }
     .header-github { display: none; }
     .site-nav { justify-content: end; column-gap: clamp(.55rem, 3vw, 1rem); }
     .site-nav a { font-size: .86rem; }
-    .opening h1 { font-size: min(18.45vw, 33svh); }
+    .opening[data-journey] { min-height: 217svh; }
+    .opening h1 { font-size: min(19vw, 27svh); }
+    .opening-nebula {
+        inset: 50% auto auto 50%;
+        width: 100svh;
+        max-width: none;
+        height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg) scale(calc(1.12 + var(--journey) * .38));
+        transform-origin: center;
+    }
+    .opening-orbit { width: 142vw; }
     .lab-notes { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .device[data-renderer="webgl"] { grid-template-columns: minmax(0, 1fr); }
     .device-view { height: clamp(17rem, 49svh, 25rem); }
@@ -1197,6 +1351,7 @@ button { font: inherit; }
     .project { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
     .project-art { min-height: 0; }
     .project-art-monitor { padding: 1.4rem .4rem; }
+    .project-art-monitor::before { transform: none; }
     .project-art-brand { min-height: 10.25rem; }
     .project-brand .project-copy { order: -1; }
     .profile-intro, .profile-details, .case-layout { grid-template-columns: minmax(0, 1fr); }

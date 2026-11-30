@@ -6,7 +6,7 @@
     <title>Asier Rodríguez · Desarrollador web junior</title>
     <meta name="description" content="Soy Asier Rodríguez, desarrollador web junior. Explora mis proyectos de desarrollo web, APIs y gestión de datos.">
     <meta name="author" content="Asier Rodríguez">
-    <meta name="theme-color" content="#def569">
+    <meta name="theme-color" content="#080919">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Asier Rodríguez · Desarrollador web junior">
@@ -18,14 +18,27 @@
     <meta name="twitter:description" content="Aplicaciones web, APIs y datos. Prueba Monitor Industrial y descubre cómo lo construí.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/bodoni-moda-opening-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/bodoni-moda-opening-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/opening.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <section class="opening" id="inicio" aria-labelledby="opening-title">
-        <h1 id="opening-title"><span>Asier</span> <span>Rodríguez</span></h1>
+    <section class="opening" id="inicio" data-opening aria-labelledby="opening-title">
+        <div class="opening-stage" data-opening-stage>
+            <img class="opening-nebula" src="assets/umbral-nebula.webp" alt="" width="1672" height="941" fetchpriority="low" decoding="async">
+            <div class="opening-orbit" aria-hidden="true"></div>
+            <div class="opening-beacon" aria-hidden="true"></div>
+            <canvas class="opening-dust" data-opening-dust aria-hidden="true"></canvas>
+            <h1 id="opening-title" aria-label="Asier Rodríguez">
+                <span class="opening-word opening-first" aria-hidden="true">Asier</span>
+                <span class="opening-word opening-last" aria-hidden="true">Rodríguez</span>
+            </h1>
+            <div class="opening-gate" aria-hidden="true"></div>
+        </div>
     </section>
 
     <header class="site-header site-header-home">
