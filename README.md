@@ -8,7 +8,7 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-La portada abre con mi nombre a pantalla completa. El primer scroll hace que el monitor 3D entre girando en el banco de pruebas. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+La portada abre con mi nombre a pantalla completa. Al navegar, las letras se separan y el scroll descubre una nebulosa, órbitas y partículas en planos distintos. El recorrido desemboca en el banco de pruebas, donde el monitor 3D entra girando. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
 
 El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica la regla temporizada y el flujo de datos.
 
@@ -18,6 +18,7 @@ El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica 
 index.html                          Portada, proyectos, perfil y contacto
 proyectos/monitor-industrial.html    Caso de estudio
 css/styles.css                       Estilos compartidos y carcasa del monitor
+js/opening.js                        Letras y capas de la intro vinculadas al scroll
 js/main.js                           Simulación de temperatura en la portada
 js/lab.js                            Interacción y navegación por las capas del monitor
 js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del monitor
@@ -60,10 +61,10 @@ Intento que se pueda usar bien con teclado, lector de pantalla y en el móvil:
 
 - La web está en español y tiene un enlace para saltar al contenido.
 - Los controles de la demo, el modelo y el cuaderno admiten teclado. Los cambios de estado de la alerta se anuncian a los lectores de pantalla.
-- La preferencia de movimiento reducido desactiva las transiciones, el desplazamiento suave y el cambio de capas al hacer scroll.
+- La preferencia de movimiento reducido muestra una apertura estática y desactiva las transiciones, el desplazamiento suave y el cambio de capas al hacer scroll.
 - La escena 3D se carga al acercarse a la portada y solo dibuja fotogramas cuando se ve y hay cambios. La demo con HTML y CSS sigue disponible cuando WebGL 2 no se puede usar.
 - Las fuentes y las imágenes se sirven desde el propio portfolio.
 
 ## Tipografías
 
-Bricolage Grotesque y Space Grotesk, las dos con licencia SIL Open Font License 1.1 (las copias están en `fonts/`).
+Bricolage Grotesque y Space Grotesk para el contenido. La apertura usa Bodoni Moda, con archivos reducidos a los caracteres del nombre. Las tres familias tienen licencia SIL Open Font License 1.1 y las copias están en `fonts/`.
