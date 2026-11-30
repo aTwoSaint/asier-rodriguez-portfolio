@@ -8,7 +8,9 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-La portada incluye un banco de pruebas para simular una alerta de temperatura. La demo usa datos ficticios y funciona en el navegador. El caso de Monitor Industrial explica el proyecto completo, la regla temporizada y el flujo de datos.
+La portada incluye un banco de pruebas para simular una alerta de temperatura. Puedes girar el monitor, abrir su carcasa y recorrer sus capas al hacer scroll en una pantalla amplia. Las piezas representan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+
+El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica la regla temporizada y el flujo de datos.
 
 ## Qué hay en cada carpeta
 
@@ -17,6 +19,9 @@ index.html                          Portada, proyectos, perfil y contacto
 proyectos/monitor-industrial.html    Caso de estudio
 css/styles.css                       Estilos compartidos y carcasa del monitor
 js/main.js                           Simulación de temperatura en la portada
+js/lab.js                            Interacción y navegación por las capas del monitor
+js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del monitor
+js/vendor/                           Three.js 0.180.0 y su licencia MIT
 assets/                              Imágenes de los proyectos
 fonts/                               Tipografías con sus licencias
 scripts/check.mjs                    Comprobación de enlaces y recursos locales
@@ -54,8 +59,9 @@ Este portfolio es independiente de [aTwoSaint](https://atwosaint-web.vercel.app/
 Intento que se pueda usar bien con teclado, lector de pantalla y en el móvil:
 
 - La web está en español y tiene un enlace para saltar al contenido.
-- El botón de la demo admite teclado y los cambios de estado se anuncian a los lectores de pantalla.
-- La preferencia de movimiento reducido desactiva las transiciones y el desplazamiento suave.
+- Los controles de la demo, el modelo y el cuaderno admiten teclado. Los cambios de estado de la alerta se anuncian a los lectores de pantalla.
+- La preferencia de movimiento reducido desactiva las transiciones, el desplazamiento suave y el cambio de capas al hacer scroll.
+- La escena 3D se carga al acercarse a la portada y solo dibuja fotogramas cuando se ve y hay cambios. La demo con HTML y CSS sigue disponible cuando WebGL 2 no se puede usar.
 - Las fuentes y las imágenes se sirven desde el propio portfolio.
 
 ## Tipografías

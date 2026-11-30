@@ -15,6 +15,7 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/main.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -29,6 +30,7 @@
             </nav>
             <a class="button button-small header-github" href="https://github.com/aTwoSaint">GitHub</a>
         </div>
+        <span class="reading-progress" aria-hidden="true"></span>
     </header>
 
     <main class="shell" id="main" tabindex="-1">
@@ -44,12 +46,44 @@
                 </div>
             </header>
 
-            <figure class="case-figure">
+            <figure class="case-figure" data-reveal>
                 <div class="case-image">
                     <img src="../assets/monitor-industrial.svg" width="1200" height="700" alt="Vista del dashboard con un resumen de la planta y lecturas de temperatura, presión y vibración de cuatro equipos.">
                 </div>
                 <figcaption>Vista ilustrativa del dashboard, tomada del repositorio del proyecto.</figcaption>
             </figure>
+
+            <section class="notebook" aria-labelledby="notebook-title" data-notebook hidden>
+                <div class="notebook-cover">
+                    <p class="eyebrow">Monitor Industrial</p>
+                    <h2 id="notebook-title">Cuaderno de desarrollo</h2>
+                    <div class="notebook-controls">
+                        <button class="button" type="button" data-page-prev>Anterior</button>
+                        <button class="button" type="button" data-page-next>Siguiente</button>
+                    </div>
+                    <span class="visually-hidden" role="status" data-page-status></span>
+                </div>
+                <div class="notebook-pages">
+                    <article class="notebook-page" data-page>
+                        <p class="eyebrow">Interfaz</p>
+                        <h3>Hacer visible la señal</h3>
+                        <p>El panel reúne las últimas lecturas de cada equipo. Los eventos del servidor actualizan la interfaz cuando llega un dato.</p>
+                        <a class="text-link" href="#datos">Ver el flujo de datos</a>
+                    </article>
+                    <article class="notebook-page" data-page hidden>
+                        <p class="eyebrow">Alertas</p>
+                        <h3>Medir antes de avisar</h3>
+                        <p>El umbral y la duración se evalúan juntos para que un pico breve de temperatura no se convierta en una alerta crítica.</p>
+                        <a class="text-link" href="#alerta">Ver la regla temporizada</a>
+                    </article>
+                    <article class="notebook-page" data-page hidden>
+                        <p class="eyebrow">Histórico</p>
+                        <h3>Conservar lo que pasó</h3>
+                        <p>Guardar las lecturas por máquina permite que el panel muestre la evolución de cada equipo.</p>
+                        <a class="text-link" href="#datos">Ver cómo se guardan las lecturas</a>
+                    </article>
+                </div>
+            </section>
 
             <div class="case-layout">
                 <aside class="case-index" aria-label="En este caso">
