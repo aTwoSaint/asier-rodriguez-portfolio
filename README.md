@@ -8,24 +8,19 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-Lo que tiene:
-
-- Una cabecera con partículas y un menú flotante.
-- Las secciones (perfil, experiencia, competencias, proyectos, formación y contacto) en tarjetas tipo bento.
-- Scroll suave y un efecto parallax ligero.
-- Las competencias agrupadas por categorías, sin barras de porcentaje: prefiero marcar lo que usé de verdad en mis prácticas que inventarme niveles.
+La portada incluye un banco de pruebas para simular una alerta de temperatura. La demo usa datos ficticios y funciona en el navegador. El caso de Monitor Industrial explica el proyecto completo, la regla temporizada y el flujo de datos.
 
 ## Qué hay en cada carpeta
 
 ```
-index.html          La página, con todo el contenido
-css/styles.css      Los estilos (colores y fuentes en variables al principio)
-js/main.js          Partículas, scroll suave, parallax y animaciones al hacer scroll
-js/lenis.min.js     Lenis 1.0.27 (MIT), la librería del scroll suave
-fonts/              Las tipografías, con sus licencias
-favicon.svg         El icono de la pestaña
-scripts/check.mjs   Un script que comprueba que no haya enlaces rotos
-vercel.json         Configuración por si la despliego en Vercel
+index.html                          Portada, proyectos, perfil y contacto
+proyectos/monitor-industrial.html    Caso de estudio
+css/styles.css                       Estilos compartidos y carcasa del monitor
+js/main.js                           Simulación de temperatura en la portada
+assets/                              Imágenes de los proyectos
+fonts/                               Tipografías con sus licencias
+scripts/check.mjs                    Comprobación de enlaces y recursos locales
+vercel.json                          Configuración de despliegue en Vercel
 ```
 
 ## Probarla en tu ordenador
@@ -58,15 +53,10 @@ Este portfolio es independiente de [aTwoSaint](https://atwosaint-web.vercel.app/
 
 Intento que se pueda usar bien con teclado, lector de pantalla y en el móvil:
 
-- La web está en español y tiene un enlace para saltar directamente al contenido.
-- El foco del teclado se ve siempre.
-- Si tienes activada la opción de reducir movimiento, se desactivan el scroll suave, el parallax y las animaciones.
-- Las partículas se paran cuando no se ven, para no gastar batería.
-- No carga nada de terceros: las fuentes y los iconos van dentro del proyecto.
-
-## Si quieres cambiar algo
-
-El texto está todo en `index.html`. Los colores y las fuentes están en las variables de `:root`, al principio de `css/styles.css`.
+- La web está en español y tiene un enlace para saltar al contenido.
+- El botón de la demo admite teclado y los cambios de estado se anuncian a los lectores de pantalla.
+- La preferencia de movimiento reducido desactiva las transiciones y el desplazamiento suave.
+- Las fuentes y las imágenes se sirven desde el propio portfolio.
 
 ## Tipografías
 

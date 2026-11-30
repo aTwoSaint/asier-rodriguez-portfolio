@@ -1,208 +1,207 @@
-<!DOCTYPE html>
-<html lang="es" class="no-js">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Asier Rodríguez · Desarrollador web junior</title>
-    <meta name="description" content="Portfolio de Asier Rodríguez, desarrollador web junior. Técnico Superior en DAW con experiencia práctica en React, Node.js y SQLite. Busco una oportunidad para seguir creciendo.">
+    <meta name="description" content="Soy Asier Rodríguez, desarrollador web junior. Explora mis proyectos de desarrollo web, APIs y gestión de datos.">
     <meta name="author" content="Asier Rodríguez">
-    <meta name="theme-color" content="#07040f">
+    <meta name="theme-color" content="#f4f3ec">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Asier Rodríguez · Desarrollador web junior">
-    <meta property="og:description" content="Experiencia práctica en desarrollo web, APIs y gestión de datos. Aplicaciones web, SQL y bases de datos.">
+    <meta property="og:description" content="Aplicaciones web, APIs y datos. Prueba Monitor Industrial y descubre cómo lo construí.">
     <meta property="og:url" content="https://atwosaint.github.io/asier-rodriguez-portfolio/">
     <link rel="canonical" href="https://atwosaint.github.io/asier-rodriguez-portfolio/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Asier Rodríguez · Desarrollador web junior">
-    <meta name="twitter:description" content="Experiencia práctica en desarrollo web, APIs y gestión de datos.">
+    <meta name="twitter:description" content="Aplicaciones web, APIs y datos. Prueba Monitor Industrial y descubre cómo lo construí.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/lenis.min.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
-<body>
+<body id="inicio">
     <a class="skip-link" href="#main">Saltar al contenido</a>
-    <div class="bg-orbs" aria-hidden="true"><span class="orb orb-a" data-speed="-0.06"></span><span class="orb orb-b" data-speed="-0.12"></span></div>
 
-    <nav class="nav" aria-label="Principal">
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#perfil">Perfil</a></li>
-            <li><a href="#experiencia">Experiencia</a></li>
-            <li><a href="#competencias">Competencias</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#formacion">Formación</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="#inicio" aria-label="Asier Rodríguez, inicio">AR<span aria-hidden="true">.</span></a>
+            <nav class="site-nav" aria-label="Principal">
+                <a href="#proyectos">Proyectos</a>
+                <a href="#perfil">Sobre mí</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a class="button button-small header-github" href="https://github.com/aTwoSaint">GitHub</a>
+        </div>
+    </header>
 
-    <main id="main">
-        <section class="hero" id="inicio" aria-labelledby="hero-title">
-            <canvas id="particleCanvas" aria-hidden="true"></canvas>
-            <div class="hero-inner" data-parallax data-speed="0.18">
-                <h1 id="hero-title">
-                    <span class="hero-name">Asier Rodríguez</span>
-                    <span class="hero-role">Desarrollador web junior</span>
-                </h1>
-                <p class="hero-lead">Experiencia práctica en desarrollo web, APIs y gestión de datos.</p>
-                <p class="hero-focus">Aplicaciones web · SQL y bases de datos</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#experiencia">Ver mi experiencia</a>
-                    <a class="button" href="https://github.com/aTwoSaint" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+    <main id="main" tabindex="-1">
+        <section class="hero shell" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow hero-role">Desarrollador web junior</p>
+                <h1 id="hero-title">Asier <span>Rodríguez<span class="title-period">.</span></span></h1>
+                <p class="hero-lead">Desarrollo aplicaciones web, conecto APIs y convierto datos en interfaces que ayudan a entender qué está pasando.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="#proyectos">Ver proyectos</a>
+                    <a class="button" href="#experiencia">Mi experiencia</a>
                 </div>
             </div>
-            <a class="scroll-hint" href="#perfil" aria-label="Ir al perfil"><span></span></a>
+
+            <figure class="test-bench" aria-labelledby="bench-title">
+                <div class="bench-header">
+                    <h2 id="bench-title" class="eyebrow">Banco de pruebas</h2>
+                    <span class="bench-label">Datos simulados</span>
+                </div>
+                <div class="device" id="monitor-demo" data-state="normal">
+                    <div class="device-header">
+                        <span class="device-label">Monitor Industrial</span>
+                        <span class="device-vents" aria-hidden="true"></span>
+                    </div>
+                    <div class="device-screen">
+                        <div class="screen-top">
+                            <span>M-01 · Temperatura</span>
+                            <span class="reading-state" data-reading-state>Normal</span>
+                        </div>
+                        <div class="screen-reading">
+                            <p class="reading-value"><span data-temperature>62</span><span class="reading-unit"> °C</span></p>
+                            <div class="reading-threshold">Umbral <strong>88 °C</strong></div>
+                        </div>
+                        <div class="meter-scale">
+                            <meter class="reading-meter" min="0" max="100" value="62" aria-label="Temperatura simulada en grados Celsius">62 de 100</meter>
+                        </div>
+                        <p class="screen-note" data-note>Alerta tras 5 s por encima del umbral</p>
+                        <p class="visually-hidden" role="status" data-announcement></p>
+                    </div>
+                    <div class="device-footer">
+                        <span class="device-screws" aria-hidden="true"><i></i><i></i></span>
+                        <button class="device-button" type="button" data-trigger hidden>Simular sobrecalentamiento</button>
+                        <noscript><small>Activa JavaScript para probar la alerta.</small></noscript>
+                    </div>
+                </div>
+                <figcaption class="bench-footer">
+                    <span>Demo de temperatura con un equipo</span>
+                    <a class="text-link" href="proyectos/monitor-industrial.html">Cómo lo construí</a>
+                </figcaption>
+            </figure>
         </section>
 
-        <section class="block" id="perfil" aria-labelledby="perfil-title">
-            <h2 class="block-title" id="perfil-title">Perfil</h2>
-            <div class="bento bento-profile">
-                <article class="card card-lg reveal">
-                    <p class="card-kicker">Quién soy</p>
-                    <p class="prose">Técnico Superior en Desarrollo de Aplicaciones Web, con experiencia práctica en el desarrollo de una aplicación interna durante mis prácticas en Bic Graphic.</p>
-                    <p class="prose">Actualmente curso formación en analítica de datos, conocimiento e inteligencia artificial y busco una oportunidad como desarrollador web junior para seguir desarrollando mis competencias técnicas.</p>
-                </article>
-                <article class="card reveal">
-                    <p class="card-kicker">Idiomas</p>
-                    <ul class="lang-list">
-                        <li><strong>Español</strong> nativo</li>
-                        <li><strong>Catalán</strong> nativo</li>
-                        <li><strong>Inglés</strong> B2</li>
-                        <li><strong>Japonés</strong> básico</li>
-                    </ul>
-                </article>
-                <article class="card card-accent reveal">
-                    <p class="card-kicker">Busco</p>
-                    <p class="card-big">Una oportunidad como desarrollador web junior</p>
-                </article>
+        <section class="section shell" id="proyectos" aria-labelledby="proyectos-title">
+            <div class="section-heading">
+                <h2 id="proyectos-title">Proyectos</h2>
+                <a class="text-link" href="https://github.com/aTwoSaint">Más código en GitHub</a>
             </div>
-        </section>
-
-        <section class="block" id="experiencia" aria-labelledby="experiencia-title">
-            <h2 class="block-title" id="experiencia-title">Experiencia</h2>
-            <div class="bento bento-exp">
-                <article class="card card-lg reveal">
-                    <p class="card-kicker">Bic Graphic · Octubre de 2024 – Enero de 2025</p>
-                    <h3>Prácticas de desarrollo web</h3>
-                    <p class="prose">Participé, bajo la orientación de un responsable, en el desarrollo de una aplicación web interna para consultar y gestionar datos.</p>
-                    <ul class="checklist">
-                        <li>Desarrollé una interfaz en <strong>React</strong> con una tabla de registros, búsqueda por palabra y operaciones CRUD.</li>
-                        <li>Conecté el frontend con una API desarrollada con <strong>Node.js</strong> y una base de datos <strong>SQLite</strong>.</li>
-                        <li>Participé en las pruebas y validaciones de la aplicación utilizando <strong>Mocha</strong> y <strong>Postman</strong>.</li>
-                        <li>La aplicación incluía un sistema de inicio de sesión y acceso restringido a usuarios autorizados.</li>
-                    </ul>
-                </article>
-                <article class="card reveal">
-                    <p class="card-kicker">Tecnologías</p>
-                    <ul class="chips"><li>React</li><li>Node.js</li><li>SQLite</li><li>Mocha</li><li>Postman</li></ul>
-                </article>
-                <article class="card reveal">
-                    <p class="card-kicker">Aplicación privada</p>
-                    <p class="note">Por eso no muestro código, datos ni capturas. Puedo explicar en una entrevista cómo estaba organizada y qué parte desarrollé.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="block" id="competencias" aria-labelledby="competencias-title">
-            <h2 class="block-title" id="competencias-title">Competencias</h2>
-            <div class="bento bento-skills">
-                <article class="card reveal">
-                    <h3 class="card-title">Desarrollo web</h3>
-                    <ul class="chips"><li>HTML</li><li>CSS</li><li class="is-applied">JavaScript<span class="visually-hidden"> (aplicado en prácticas)</span></li></ul>
-                </article>
-                <article class="card reveal">
-                    <h3 class="card-title">Frontend</h3>
-                    <ul class="chips"><li class="is-applied">React<span class="visually-hidden"> (aplicado en prácticas)</span></li><li>Next.js</li><li class="is-basic">Vue.js <span class="level">fundamentos</span></li></ul>
-                </article>
-                <article class="card reveal">
-                    <h3 class="card-title">Backend y APIs</h3>
-                    <ul class="chips"><li class="is-applied">Node.js<span class="visually-hidden"> (aplicado en prácticas)</span></li><li>Java</li><li class="is-basic">PHP <span class="level">fundamentos</span></li></ul>
-                </article>
-                <article class="card card-wide reveal">
-                    <h3 class="card-title">Bases de datos</h3>
-                    <ul class="chips"><li>SQL</li><li class="is-applied">SQLite<span class="visually-hidden"> (aplicado en prácticas)</span></li><li>MySQL</li><li>PostgreSQL</li></ul>
-                </article>
-                <article class="card reveal">
-                    <h3 class="card-title">Pruebas y herramientas</h3>
-                    <ul class="chips"><li class="is-applied">Mocha<span class="visually-hidden"> (aplicado en prácticas)</span></li><li class="is-applied">Postman<span class="visually-hidden"> (aplicado en prácticas)</span></li><li>Git</li><li>GitHub</li></ul>
-                </article>
-            </div>
-            <p class="legend"><span class="legend-dot" aria-hidden="true"></span>Con marca: tecnologías que usé en mis prácticas en Bic Graphic. «Fundamentos»: conocimientos básicos.</p>
-        </section>
-
-        <section class="block" id="proyectos" aria-labelledby="proyectos-title">
-            <h2 class="block-title" id="proyectos-title">Proyectos</h2>
-            <div class="bento bento-projects">
-                <article class="card card-lg reveal">
-                    <p class="card-kicker">Proyecto personal · en desarrollo</p>
-                    <h3>Monitor Industrial</h3>
-                    <p class="prose">Permite probar una vista de supervisión industrial sin conectar máquinas reales: simula la telemetría de cuatro equipos, detecta umbrales de temperatura, presión y vibración, y presenta estados y alertas en un dashboard local.</p>
-                    <p class="prose">Lo estoy desarrollando yo, por fases: API local con Node.js, dashboard adaptable con métricas y controles, alerta de temperatura mantenida durante varios segundos, pruebas unitarias y persistencia del histórico en SQLite.</p>
-                    <p class="note">Los datos son sintéticos: no hay conexión con sensores reales.</p>
-                    <ul class="links">
-                        <li><a href="https://github.com/aTwoSaint/Monitor-Industrial" target="_blank" rel="noopener noreferrer">Ver el código en GitHub<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    </ul>
-                </article>
-                <article class="card reveal">
-                    <p class="card-kicker">Tecnologías</p>
-                    <ul class="chips"><li>Node.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>SQLite</li><li>Pruebas unitarias</li></ul>
-                </article>
-                <article class="card card-lg reveal">
-                    <p class="card-kicker">Proyecto digital personal</p>
-                    <h3>aTwoSaint</h3>
-                    <p class="prose">Proyecto personal de marca digital con una web pública, una sección de referencias y un panel de administración conectado a una base de datos. La implementación técnica se realizó con asistencia de herramientas de IA.</p>
-                    <p class="prose">No lo presento como muestra de mi programación manual: mi experiencia de código propio está en las prácticas y en lo aprendido en DAW.</p>
-                    <ul class="links">
-                        <li><a href="https://atwosaint-web.vercel.app/" target="_blank" rel="noopener noreferrer">Ver la web<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                        <li><a href="https://github.com/aTwoSaint/atwosaint-web" target="_blank" rel="noopener noreferrer">Ver el código en GitHub<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    </ul>
-                </article>
-                <article class="card reveal">
-                    <p class="card-kicker">Stack del proyecto</p>
-                    <p class="note">Tecnologías web, base de datos en Neon y despliegue en Vercel.</p>
-                </article>
-                <a class="card card-link card-full reveal" href="https://github.com/aTwoSaint" target="_blank" rel="noopener noreferrer">
-                    <p class="card-kicker">Más código</p>
-                    <p class="card-big">Mi perfil de GitHub →<span class="visually-hidden"> (se abre en una pestaña nueva)</span></p>
+            <article class="project project-featured" aria-labelledby="monitor-title">
+                <div class="project-copy">
+                    <p class="eyebrow">Proyecto personal</p>
+                    <h3 id="monitor-title">Monitor Industrial</h3>
+                    <p>Un panel de supervisión que simula la temperatura, la presión y la vibración de cuatro equipos. Muestra lecturas, alertas e histórico por máquina.</p>
+                    <ul class="tag-list" aria-label="Tecnologías"><li>React</li><li>Node.js</li><li>SQLite</li></ul>
+                    <div class="actions">
+                        <a class="button button-primary" href="proyectos/monitor-industrial.html">Leer el caso</a>
+                        <a class="text-link" href="https://github.com/aTwoSaint/Monitor-Industrial">Ver código</a>
+                    </div>
+                </div>
+                <a class="project-art project-art-monitor" href="proyectos/monitor-industrial.html" aria-label="Leer el caso de Monitor Industrial">
+                    <img src="assets/monitor-industrial.svg" width="1200" height="700" loading="lazy" decoding="async" alt="">
                 </a>
+            </article>
+            <article class="project project-brand" aria-labelledby="atwosaint-title">
+                <div class="project-art project-art-brand">
+                    <img src="assets/atwosaint.png" width="667" height="327" loading="lazy" decoding="async" alt="">
+                </div>
+                <div class="project-copy">
+                    <p class="eyebrow">Proyecto de marca digital</p>
+                    <h3 id="atwosaint-title">aTwoSaint</h3>
+                    <p>Un proyecto personal de marca con una web pública, una sección de referencias y un panel de administración. La implementación técnica se hizo con apoyo de herramientas de IA.</p>
+                    <div class="actions">
+                        <a class="button" href="https://atwosaint-web.vercel.app/">Ver la web</a>
+                        <a class="text-link" href="https://github.com/aTwoSaint/atwosaint-web">Ver código</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section profile shell" id="perfil" aria-labelledby="perfil-title">
+            <div class="section-heading">
+                <h2 id="perfil-title">Sobre mí</h2>
+            </div>
+            <div class="profile-intro">
+                <p>Soy Técnico Superior en Desarrollo de Aplicaciones Web. Durante mis prácticas en Bic Graphic trabajé en una aplicación interna para consultar y gestionar datos.</p>
+                <p>Ahora estudio analítica de datos, conocimiento e IA en la UOC y busco mi primera oportunidad como desarrollador web junior.</p>
+            </div>
+
+            <div class="profile-details">
+                <section class="profile-block" id="experiencia" aria-labelledby="experiencia-title">
+                    <h3 id="experiencia-title">Experiencia</h3>
+                    <p class="eyebrow">Bic Graphic · Oct. 2024 – Ene. 2025</p>
+                    <h4>Prácticas de desarrollo web</h4>
+                    <p>Con orientación de un responsable, desarrollé una interfaz en React para buscar y gestionar registros. Conecté el frontend a una API en Node.js con SQLite y participé en las pruebas con Mocha y Postman.</p>
+                    <ol class="data-flow" aria-label="Flujo de la aplicación interna">
+                        <li>Interfaz de registros</li>
+                        <li>API en Node.js</li>
+                        <li>SQLite</li>
+                    </ol>
+                    <p class="secondary-note">Esquema del flujo. La aplicación interna es privada y el acceso estaba restringido a usuarios autorizados.</p>
+                </section>
+
+                <section class="profile-block" id="formacion" aria-labelledby="formacion-title">
+                    <h3 id="formacion-title">Formación</h3>
+                    <ul class="record-list">
+                        <li>
+                            <p class="eyebrow">UOC · 2026 – Actualidad</p>
+                            <h4>Preguntas analíticas, datos, conocimiento e IA</h4>
+                        </li>
+                        <li>
+                            <p class="eyebrow">INS Vidal i Barraquer · 2022–2025</p>
+                            <h4>CFGS en Desarrollo de Aplicaciones Web</h4>
+                        </li>
+                        <li>
+                            <p class="eyebrow">INS La Mar de la Frau · 2020–2022</p>
+                            <h4>Bachillerato de Ciencias y Tecnología</h4>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="profile-block" id="competencias" aria-labelledby="competencias-title">
+                    <h3 id="competencias-title">Competencias</h3>
+                    <dl class="skill-list">
+                        <div><dt>Web e interfaces</dt><dd>HTML, CSS, JavaScript, React, Next.js y fundamentos de Vue.js</dd></div>
+                        <div><dt>Backend y datos</dt><dd>Node.js, Java, SQL, SQLite, MySQL, PostgreSQL y fundamentos de PHP</dd></div>
+                        <div><dt>Pruebas y herramientas</dt><dd>Mocha, Postman, Git y GitHub</dd></div>
+                    </dl>
+                </section>
+
+                <section class="profile-block" aria-labelledby="idiomas-title">
+                    <h3 id="idiomas-title">Idiomas</h3>
+                    <dl class="skill-list">
+                        <div><dt>Español y catalán</dt><dd>Nativos</dd></div>
+                        <div><dt>Inglés</dt><dd>B2</dd></div>
+                        <div><dt>Japonés</dt><dd>Básico</dd></div>
+                    </dl>
+                </section>
             </div>
         </section>
 
-        <section class="block" id="formacion" aria-labelledby="formacion-title">
-            <h2 class="block-title" id="formacion-title">Formación</h2>
-            <div class="bento bento-edu">
-                <article class="card card-lg reveal">
-                    <p class="card-kicker">INS Vidal i Barraquer, Tarragona · 2022–2025</p>
-                    <h3>CFGS en Desarrollo de Aplicaciones Web (DAW)</h3>
-                </article>
-                <article class="card card-blue reveal">
-                    <p class="card-kicker">2026 – Actualidad · UOC (online)</p>
-                    <h3>Preguntas analíticas, datos, conocimiento e IA</h3>
-                    <p class="note">Universitat Oberta de Catalunya</p>
-                </article>
-                <article class="card card-full reveal">
-                    <p class="card-kicker">INS La Mar de la Frau, Cambrils · 2020–2022</p>
-                    <h3 class="card-title">Bachillerato de Ciencias y Tecnología</h3>
-                </article>
-            </div>
-        </section>
-
-        <section class="block block-last" id="contacto" aria-labelledby="contacto-title">
-            <h2 class="block-title" id="contacto-title">Contacto</h2>
-            <div class="bento bento-contact">
-                <a class="card card-link social reveal" href="mailto:asierrodriguezsimona@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7"/></svg><span class="social-name">Email</span><span class="social-handle">asierrodriguezsimona@gmail.com</span></a>
-                <a class="card card-link social reveal" href="https://github.com/aTwoSaint" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span class="social-name">GitHub</span><span class="social-handle">atwosaint</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
-                <a class="card card-link social reveal" href="https://www.linkedin.com/in/asierrodriguezsimona/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span class="social-name">LinkedIn</span><span class="social-handle">Asier Rodríguez</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        <section class="contact" id="contacto" aria-labelledby="contacto-title">
+            <div class="shell contact-inner">
+                <div>
+                    <p class="eyebrow">Contacto</p>
+                    <h2 id="contacto-title">Hablemos<span class="title-period">.</span></h2>
+                    <p>Busco una oportunidad como desarrollador web junior.</p>
+                </div>
+                <div class="contact-links" aria-label="Canales de contacto">
+                    <a class="button button-primary" href="mailto:asierrodriguezsimona@gmail.com">Escríbeme por email</a>
+                    <a class="button" href="https://www.linkedin.com/in/asierrodriguezsimona/">LinkedIn</a>
+                    <a class="button" href="https://github.com/aTwoSaint">GitHub</a>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p>© 2026 Asier Rodríguez. Web estática hecha con HTML, CSS y JavaScript.</p>
+    <footer class="site-footer shell">
+        <p>© 2026 Asier Rodríguez</p>
+        <a class="text-link" href="#inicio">Volver arriba</a>
     </footer>
-    <script>document.documentElement.classList.replace('no-js','js')</script>
 </body>
 </html>
