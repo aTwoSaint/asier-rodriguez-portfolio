@@ -8,7 +8,7 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-La portada incluye un banco de pruebas para simular una alerta de temperatura. Puedes girar el monitor, abrir su carcasa y recorrer sus capas al hacer scroll en una pantalla amplia. Las piezas representan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+La portada abre con mi nombre a pantalla completa. El primer scroll hace que el monitor 3D entre girando en el banco de pruebas. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
 
 El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica la regla temporizada y el flujo de datos.
 

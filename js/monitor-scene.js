@@ -292,6 +292,8 @@ export function createMonitorScene(canvas, reading, reduceMotion) {
 
     let pose = poses.monitor;
     const rotation = { yaw: pose.yaw, pitch: pose.pitch };
+    let progress = 1;
+    let alignment = 0;
     let reduced = reduceMotion;
     let visible = true;
     let frameId = 0;
@@ -313,19 +315,27 @@ export function createMonitorScene(canvas, reading, reduceMotion) {
             return MathUtils.damp(current, target, 9, dt);
         };
 
-        root.rotation.x = toward(root.rotation.x, rotation.pitch);
-        root.rotation.y = toward(root.rotation.y, rotation.yaw);
+        const hidden = 1 - MathUtils.smoothstep(progress, 0, 1);
+        const extent = camera.right - camera.left;
+        const frameWidth = pose.frameWidth ?? 4.05;
+        const fittingZoom = extent * (1 - 2 * Math.abs(alignment)) / frameWidth;
+        const zoom = toward(camera.zoom, Math.min(pose.zoom, fittingZoom) * (1 - .31 * hidden));
+        root.position.x = toward(root.position.x, (alignment - .22 * hidden) * extent / zoom);
+        root.position.y = toward(root.position.y, -1.82 * hidden);
+        root.rotation.x = toward(root.rotation.x, rotation.pitch + .42 * hidden);
+        root.rotation.y = toward(root.rotation.y, rotation.yaw + 2.82 * hidden);
+        root.rotation.z = toward(root.rotation.z, -.022 - .58 * hidden);
         for (const [name, part] of Object.entries(parts)) {
             const [x, y, z] = pose[name];
             part.position.set(toward(part.position.x, x), toward(part.position.y, y), toward(part.position.z, z));
         }
-        const fittingZoom = pose.frameWidth ? (camera.right - camera.left) / pose.frameWidth : pose.zoom;
-        const zoom = toward(camera.zoom, Math.min(pose.zoom, fittingZoom));
         if (zoom !== camera.zoom) {
             camera.zoom = zoom;
             camera.updateProjectionMatrix();
         }
         shadow.scale.x = 1 / camera.zoom;
+        shadow.position.x = root.position.x;
+        shadow.material.opacity = 1 - hidden;
 
         renderer.render(scene, camera);
         if (settling) requestDraw();
@@ -352,6 +362,13 @@ export function createMonitorScene(canvas, reading, reduceMotion) {
     resize();
 
     return {
+        setComposition(entry, offset) {
+            const nextProgress = MathUtils.clamp(entry, 0, 1);
+            if (progress === nextProgress && alignment === offset) return;
+            progress = nextProgress;
+            alignment = offset;
+            requestDraw();
+        },
         setView(view) {
             pose = poses[view];
             rotation.yaw = pose.yaw;

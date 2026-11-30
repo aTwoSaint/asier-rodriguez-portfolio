@@ -12,6 +12,7 @@ if (monitor) {
     const note = monitor.querySelector('[data-note]');
     const announcement = monitor.querySelector('[data-announcement]');
     const trigger = monitor.querySelector('[data-trigger]');
+    const requiresJavaScript = monitor.querySelector('[data-demo-requires-js]');
     let timeoutId;
     let startedAt;
 
@@ -65,6 +66,7 @@ if (monitor) {
         updateCountdown();
     });
 
+    requiresJavaScript.hidden = true;
     trigger.hidden = false;
 }
 
@@ -82,8 +84,8 @@ if (lab && monitor && 'WebGL2RenderingContext' in window && 'ResizeObserver' in 
             if (!entry.isIntersecting) return;
             observer.disconnect();
             loadLab();
-        }, { rootMargin: '180px' });
-        observer.observe(monitor);
+        }, { rootMargin: '220px 0px' });
+        observer.observe(lab);
     } else {
         loadLab();
     }

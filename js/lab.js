@@ -8,6 +8,8 @@ const viewNames = {
     history: 'Histórico · SQLite',
 };
 
+const chapterAlignment = { monitor: 0, interface: .16, api: -.16, history: .16 };
+
 export function mountLab(lab, monitor) {
     const viewport = monitor.querySelector('[data-device-view]');
     const canvas = viewport.querySelector('canvas');
@@ -21,7 +23,7 @@ export function mountLab(lab, monitor) {
     const note = monitor.querySelector('[data-note]');
     const steps = [...lab.querySelectorAll('[data-lab-step]')];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const scrollStory = window.matchMedia('(min-width: 58rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
+    const scrollStory = window.matchMedia('(min-width: 62rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference)');
 
     const getReading = () => ({
         temperature: Number(temperature.textContent),
@@ -43,6 +45,7 @@ export function mountLab(lab, monitor) {
     function showFallback() {
         const moveFocus = tools.contains(document.activeElement);
         delete lab.dataset.enhanced;
+        delete lab.dataset.chapter;
         delete monitor.dataset.renderer;
         viewport.hidden = true;
         tools.hidden = true;
@@ -77,19 +80,26 @@ export function mountLab(lab, monitor) {
         let next = steps[0];
 
         if (scrollStory.matches) {
-            const readingLine = window.innerHeight * .55;
+            const readingLine = window.innerHeight * .61;
             for (const step of steps.slice(1)) {
-                if (step.getBoundingClientRect().top > readingLine) break;
+                const { top, height } = step.getBoundingClientRect();
+                if (top + height / 2 > readingLine) break;
                 next = step;
             }
         }
 
-        if (next === activeStep) return;
+        const chapter = next.dataset.labStep;
+        if (next !== activeStep) {
+            delete activeStep.dataset.active;
+            next.dataset.active = '';
+            activeStep = next;
+            lab.dataset.chapter = chapter;
+            if (monitor.dataset.state !== 'pending') selectView(chapter);
+        }
 
-        delete activeStep.dataset.active;
-        next.dataset.active = '';
-        activeStep = next;
-        if (monitor.dataset.state !== 'pending') selectView(next.dataset.labStep);
+        const height = window.innerHeight;
+        const entry = reducedMotion.matches ? 1 : (height - lab.getBoundingClientRect().top) / (height * .8);
+        scene.setComposition(entry, chapterAlignment[chapter]);
     }
 
     function onScroll() {
@@ -131,7 +141,10 @@ export function mountLab(lab, monitor) {
 
     canvas.addEventListener('lostpointercapture', () => { pointer = undefined; }, { signal });
     canvas.addEventListener('webglcontextlost', showFallback, { once: true, signal });
-    reducedMotion.addEventListener('change', () => scene.setReducedMotion(reducedMotion.matches), { signal });
+    reducedMotion.addEventListener('change', () => {
+        scene.setReducedMotion(reducedMotion.matches);
+        updateStory();
+    }, { signal });
     scrollStory.addEventListener('change', updateStory, { signal });
     window.addEventListener('scroll', onScroll, { passive: true, signal });
     window.addEventListener('resize', onScroll, { signal });
