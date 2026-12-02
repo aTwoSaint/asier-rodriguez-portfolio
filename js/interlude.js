@@ -2,9 +2,8 @@
 
 const interlude = document.querySelector('[data-interlude]');
 const testLab = document.querySelector('[data-lab]');
-const siteHeader = document.querySelector('.site-header-home');
 
-if (interlude && testLab && siteHeader) {
+if (interlude && testLab) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (value) => Math.min(1, Math.max(0, value));
     const smooth = (start, end, value) => {
@@ -30,8 +29,6 @@ if (interlude && testLab && siteHeader) {
     }
 
     function paint() {
-        const veil = smooth(.06, .48, passage).toFixed(3);
-        const controls = smooth(.17, .54, passage).toFixed(3);
         const titleOut = smooth(1.66, 2.45, arrival);
 
         interlude.style.setProperty('--title-in', smooth(.15, .95, arrival).toFixed(3));
@@ -39,11 +36,9 @@ if (interlude && testLab && siteHeader) {
         interlude.style.setProperty('--stars-in', smooth(0, .63, arrival).toFixed(3));
         interlude.style.setProperty('--distance', smooth(0, 2.5, arrival).toFixed(3));
         interlude.style.setProperty('--title-out', titleOut.toFixed(3));
-
-        for (const element of [testLab, siteHeader]) {
-            element.style.setProperty('--veil', veil);
-            element.style.setProperty('--controls-in', controls);
-        }
+        interlude.style.setProperty('--sky-out', smooth(.29, .92, passage).toFixed(3));
+        testLab.style.setProperty('--scene-light', smooth(.04, .72, passage).toFixed(3));
+        testLab.style.setProperty('--controls-in', smooth(.41, .78, passage).toFixed(3));
     }
 
     function tick(time) {
@@ -74,12 +69,13 @@ if (interlude && testLab && siteHeader) {
 
     function syncMotion() {
         const enabled = !reducedMotion.matches;
-        for (const element of [interlude, testLab, siteHeader]) element.toggleAttribute('data-handoff', enabled);
+        for (const element of [interlude, testLab]) element.toggleAttribute('data-handoff', enabled);
         cancelAnimationFrame(frame);
         frame = lastFrame = 0;
         if (!enabled) {
             interlude.removeAttribute('data-stars-visible');
-            for (const property of ['--stars-in', '--distance']) interlude.style.removeProperty(property);
+            for (const property of ['--stars-in', '--distance', '--sky-out']) interlude.style.removeProperty(property);
+            testLab.style.removeProperty('--scene-light');
             return;
         }
 
