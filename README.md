@@ -10,6 +10,8 @@ Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de 
 
 La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y las letras suben y se desvanecen al bajar. La escena de visión nocturna proyecta una fotografía de archivo sobre una malla con profundidad. El paisaje, la niebla y las partículas se desplazan a velocidades distintas. Las estrellas de «Proyectos seleccionados» se desvanecen a medida que el monitor 3D entra girando sobre el mismo fondo. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
 
+Tras el monitor, el fondo funde a violeta para presentar aTwoSaint, mi marca musical. Los CDs 3D flotan, se abren al bajar y cambian de inclinación con el puntero. Los reflejos y la serigrafía de los discos se generan en el navegador.
+
 La fotografía de la intro es de William Rider-Rider, Passchendaele, 1917, fondo PA-002167 de Library and Archives Canada. [Ficha y licencia en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Second_Battle_of_Passchendaele_-_Barbed_wire_and_Mud.jpg).
 
 El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica la regla temporizada y el flujo de datos.
@@ -25,6 +27,8 @@ js/opening-depth.js                  Proyección y cámara 3D de la fotografía 
 js/main.js                           Simulación de temperatura en la portada
 js/lab.js                            Interacción y navegación por las capas del monitor
 js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del monitor
+js/saint.js                          Carga y movimiento de la escena de aTwoSaint
+js/saint-discs.js                    Geometría, serigrafía y reflejos de los CDs
 js/vendor/                           Three.js 0.180.0 y su licencia MIT
 assets/                              Imágenes de los proyectos
 fonts/                               Tipografías con sus licencias
@@ -56,7 +60,7 @@ Está en GitHub Pages: *Settings → Pages → Deploy from a branch → main / r
 
 También se puede desplegar en Vercel: importa el repositorio, deja el framework en *Other* y sin comando de build (ya está todo en `vercel.json`).
 
-Este portfolio es independiente de [aTwoSaint](https://atwosaint-web.vercel.app/), mi proyecto digital personal: tiene su propio repositorio y su propio despliegue.
+Este portfolio es independiente de mi proyecto musical, que tiene su propio repositorio y despliegue. [aTwoSaint](https://www.atwosaint.com/)
 
 ## Accesibilidad y rendimiento
 
@@ -65,7 +69,7 @@ Intento que se pueda usar bien con teclado, lector de pantalla y en el móvil:
 - La web está en español y tiene un enlace para saltar al contenido.
 - Los controles de la demo, el modelo y el cuaderno admiten teclado. Los cambios de estado de la alerta se anuncian a los lectores de pantalla.
 - La preferencia de movimiento reducido muestra una apertura estática y desactiva las transiciones, el desplazamiento suave y el cambio de capas al hacer scroll.
-- La escena 3D se carga al acercarse a la portada y solo dibuja fotogramas cuando se ve y hay cambios. La demo con HTML y CSS sigue disponible cuando WebGL 2 no se puede usar.
+- Las escenas 3D se cargan al llegar a su tramo. Los discos dejan de dibujarse al salir de la vista. La demo del monitor y la presentación de aTwoSaint tienen versiones en HTML y CSS para navegadores sin WebGL 2.
 - Las fuentes y las imágenes se sirven desde el propio portfolio.
 
 ## Tipografías

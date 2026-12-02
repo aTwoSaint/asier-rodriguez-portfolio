@@ -24,6 +24,7 @@
     <script src="js/opening.js" defer></script>
     <script src="js/interlude.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/saint.js" type="module"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -46,7 +47,7 @@
 
     <main id="main" tabindex="-1">
         <div class="project-sequence">
-            <section class="intro-interlude" data-interlude aria-labelledby="interlude-title">
+            <section class="intro-interlude" id="seleccionados" data-interlude aria-labelledby="interlude-title">
                 <div class="interlude-stage">
                     <div class="interlude-stars" aria-hidden="true">
                         <span class="interlude-stars-far"></span>
@@ -135,6 +136,28 @@
             </div>
         </div>
 
+        <section class="saint" id="atwosaint" data-saint aria-labelledby="atwosaint-title">
+            <div class="saint-stage">
+                <div class="saint-copy shell">
+                    <p class="eyebrow">Marca musical</p>
+                    <h2 id="atwosaint-title">aTwoSaint</h2>
+                    <p>La web de mi marca musical reúne instrumentales y referencias, con un panel para gestionar el contenido. La desarrollé con apoyo de herramientas de IA.</p>
+                    <div class="actions">
+                        <a class="button" href="https://www.atwosaint.com/">Visitar aTwoSaint</a>
+                        <a class="text-link" href="https://github.com/aTwoSaint/atwosaint-web">Ver código</a>
+                    </div>
+                </div>
+                <div class="saint-art" data-saint-art aria-hidden="true">
+                    <div class="saint-discs">
+                        <span class="saint-disc saint-disc-upper"></span>
+                        <span class="saint-disc saint-disc-lower"></span>
+                        <span class="saint-disc saint-disc-front"><b>aTwoSaint</b></span>
+                    </div>
+                    <canvas data-saint-canvas hidden></canvas>
+                </div>
+            </div>
+        </section>
+
         <section class="section work shell" id="proyectos" aria-labelledby="proyectos-title">
             <div class="section-heading" data-reveal>
                 <h2 id="proyectos-title">Proyectos</h2>
@@ -154,20 +177,6 @@
                 <a class="project-art project-art-monitor" data-project-parallax href="proyectos/monitor-industrial.html" aria-label="Leer el caso de Monitor Industrial">
                     <img src="assets/monitor-industrial.svg" width="1200" height="700" loading="lazy" decoding="async" alt="">
                 </a>
-            </article>
-            <article class="project project-brand" aria-labelledby="atwosaint-title" data-reveal>
-                <div class="project-art project-art-brand" data-project-parallax>
-                    <img src="assets/atwosaint.png" width="667" height="327" loading="lazy" decoding="async" alt="">
-                </div>
-                <div class="project-copy">
-                    <p class="eyebrow">Proyecto de marca digital</p>
-                    <h3 id="atwosaint-title">aTwoSaint</h3>
-                    <p>Un proyecto personal de marca con una web pública, una sección de referencias y un panel de administración. La implementación técnica se hizo con apoyo de herramientas de IA.</p>
-                    <div class="actions">
-                        <a class="text-link project-link" href="https://atwosaint-web.vercel.app/">Ver la web</a>
-                        <a class="text-link" href="https://github.com/aTwoSaint/atwosaint-web">Ver código</a>
-                    </div>
-                </div>
             </article>
         </section>
 
@@ -251,7 +260,7 @@
     <footer class="site-footer shell">
         <p>© 2026 Asier Rodríguez</p>
         <nav class="footer-nav" aria-label="Navegación">
-            <a class="text-link" href="#proyectos">Proyectos</a>
+            <a class="text-link" href="#seleccionados">Proyectos</a>
             <a class="text-link" href="#perfil">Sobre mí</a>
             <a class="text-link" href="#contacto">Contacto</a>
             <a class="text-link" href="#inicio">Volver arriba</a>
