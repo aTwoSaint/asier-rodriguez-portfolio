@@ -24,6 +24,10 @@ if (opening) {
     let pointer = null;
     let lightChanged = false;
     let frame = 0;
+    let lastFrame = 0;
+    let progress = 0;
+    let targetProgress = 0;
+    let needsMeasurement = true;
     let previousProgress = -1;
     let width = 0;
     let height = 0;
@@ -55,20 +59,22 @@ if (opening) {
 
     const clamp = (value) => Math.min(1, Math.max(0, value));
     const ease = (value) => value * value * (3 - 2 * value);
+    const cameraTravel = (value) => .24 * ease(clamp(value / .23))
+        + .76 * ease(clamp((value - .22) / .69));
 
-    function drawDust(progress) {
+    function drawDust(progress, travel) {
         if (!brush) return;
 
         brush.clearRect(0, 0, width, height);
-        const arrival = ease(clamp((progress - .11) / .37));
-        const departure = ease(clamp((.98 - progress) / .24));
+        const arrival = ease(clamp((progress - .05) / .26));
+        const departure = ease(clamp((.98 - progress) / .17));
         const visibility = arrival * departure;
         if (!visibility) return;
 
         brush.fillStyle = '#c9ffa3';
         for (const mote of motes) {
-            const x = (mote.x + progress * mote.depth * .24) * width;
-            const y = (mote.y + progress * mote.depth * .32) * height;
+            const x = (mote.x + travel * mote.depth * .37) * width;
+            const y = (mote.y + travel * mote.depth * .55) * height;
             const size = .5 + mote.depth * 1.65;
             brush.globalAlpha = visibility * (.14 + mote.depth * .44);
             brush.fillRect(x, y, size, size);
@@ -107,9 +113,9 @@ if (opening) {
         depth = null;
     }
 
-    function drawDepth(progress) {
+    function drawDepth(progress, travel) {
         if (depth) {
-            if (progress < .99) depth.render(progress, width, height);
+            if (progress < .99) depth.render(travel, width, height);
             return;
         }
 
@@ -119,7 +125,7 @@ if (opening) {
         Promise.all([import('./opening-depth.js'), photograph.decode()]).then(([module]) => {
             if (motion.matches || previousProgress >= .95) return;
             depth = module.createOpeningDepth(depthCanvas, photograph);
-            depth.render(previousProgress, width, height);
+            depth.render(cameraTravel(previousProgress), width, height);
             stage.dataset.depth = '';
         }).catch(() => {
             noWebGL = true;
@@ -127,20 +133,31 @@ if (opening) {
         }).finally(() => { depthLoading = false; });
     }
 
-    function render() {
+    function render(time) {
         frame = 0;
-        const distance = opening.offsetHeight - stage.offsetHeight;
-        const progress = distance > 0 ? clamp(-opening.getBoundingClientRect().top / distance) : 0;
+        if (needsMeasurement) {
+            const distance = opening.offsetHeight - stage.offsetHeight;
+            targetProgress = distance > 0 ? clamp(-opening.getBoundingClientRect().top / distance) : 0;
+            needsMeasurement = false;
+        }
+
+        const factor = 1 - Math.exp(-(time - (lastFrame || time - 16)) / 74);
+        const settling = previousProgress !== -1 && Math.abs(progress - targetProgress) > .001;
+        progress = settling ? progress + (targetProgress - progress) * factor : targetProgress;
+        lastFrame = settling ? time : 0;
         const progressChanged = progress !== previousProgress;
         if (progressChanged) {
+            const travel = cameraTravel(progress);
             stage.style.setProperty('--journey', progress.toFixed(4));
+            stage.style.setProperty('--travel', travel.toFixed(4));
             stage.toggleAttribute('data-title-exited', progress >= titleExit);
-            drawDust(progress);
+            drawDust(progress, travel);
             previousProgress = progress;
-            drawDepth(progress);
+            drawDepth(progress, travel);
         }
 
         if (lightChanged || (progressChanged && pointer && progress < titleExit)) drawLight();
+        if (settling) frame = requestAnimationFrame(render);
     }
 
     function requestRender() {
@@ -157,6 +174,7 @@ if (opening) {
             brush.setTransform(ratio, 0, 0, ratio, 0, 0);
         }
         previousProgress = -1;
+        needsMeasurement = true;
         requestRender();
     }
 
@@ -164,8 +182,9 @@ if (opening) {
         if (motion.matches) {
             delete opening.dataset.journey;
             cancelAnimationFrame(frame);
-            frame = 0;
+            frame = lastFrame = 0;
             stage.style.removeProperty('--journey');
+            stage.style.removeProperty('--travel');
             stage.removeAttribute('data-title-exited');
             releaseDepth();
             pointer = null;
@@ -177,8 +196,6 @@ if (opening) {
         if (!glyphs.length) letterTitle();
         opening.dataset.journey = '';
         resize();
-        cancelAnimationFrame(frame);
-        render();
     }
 
     stage.addEventListener('pointermove', (event) => {
@@ -196,7 +213,10 @@ if (opening) {
         requestRender();
     }, { passive: true });
 
-    window.addEventListener('scroll', requestRender, { passive: true });
+    window.addEventListener('scroll', () => {
+        needsMeasurement = true;
+        requestRender();
+    }, { passive: true });
     window.addEventListener('resize', () => {
         if (opening.hasAttribute('data-journey')) resize();
     });
