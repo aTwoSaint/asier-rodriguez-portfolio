@@ -44,106 +44,95 @@
         </div>
     </section>
 
-    <section class="intro-interlude" data-interlude aria-labelledby="interlude-title">
-        <div class="interlude-stage">
-            <div class="interlude-stars" aria-hidden="true">
-                <span class="interlude-stars-far"></span>
-                <span class="interlude-stars-mid"></span>
-                <span class="interlude-stars-near"></span>
-            </div>
-            <div class="interlude-flare interlude-flare-left" aria-hidden="true"></div>
-            <div class="interlude-flare interlude-flare-right" aria-hidden="true"></div>
-            <div class="interlude-flare interlude-flare-upper" aria-hidden="true"></div>
-            <div class="interlude-flare interlude-flare-lower" aria-hidden="true"></div>
-            <div class="interlude-inner">
-                <h2 id="interlude-title"><span>Proyectos</span> <em>seleccionados</em></h2>
-            </div>
-        </div>
-    </section>
-
-    <header class="site-header site-header-home">
-        <div class="shell header-inner">
-            <a class="brand" href="#inicio" aria-label="Asier Rodríguez, inicio">AR<span aria-hidden="true">.</span></a>
-            <nav class="site-nav" aria-label="Principal">
-                <a href="#proyectos">Proyectos</a>
-                <a href="#perfil">Sobre mí</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
-            <a class="button button-small header-github" href="https://github.com/aTwoSaint">GitHub</a>
-        </div>
-        <span class="reading-progress" aria-hidden="true"></span>
-    </header>
-
     <main id="main" tabindex="-1">
-        <div class="lab" data-lab>
-            <figure class="test-bench" aria-labelledby="bench-title" data-lab-step="monitor">
-                <div class="bench-header">
-                    <div>
-                        <p class="eyebrow">Banco de pruebas</p>
-                        <h2 id="bench-title">Monitor Industrial</h2>
+        <div class="project-sequence">
+            <section class="intro-interlude" data-interlude aria-labelledby="interlude-title">
+                <div class="interlude-stage">
+                    <div class="interlude-stars" aria-hidden="true">
+                        <span class="interlude-stars-far"></span>
+                        <span class="interlude-stars-mid"></span>
+                        <span class="interlude-stars-near"></span>
                     </div>
-                    <span class="bench-label">Datos simulados</span>
-                </div>
-                <div class="device" id="monitor-demo" data-state="normal">
-                    <div class="device-view" data-device-view hidden>
-                        <canvas data-device-canvas aria-hidden="true"></canvas>
-                        <span class="view-caption" data-view-caption aria-hidden="true">Arrastra para girar el monitor</span>
-                    </div>
-                    <div class="device-header">
-                        <span class="device-label">Monitor Industrial</span>
-                        <span class="device-vents" aria-hidden="true"></span>
-                    </div>
-                    <div class="device-screen">
-                        <div class="screen-top">
-                            <span>M-01 · Temperatura</span>
-                            <span class="reading-state" data-reading-state>Normal</span>
-                        </div>
-                        <div class="screen-reading">
-                            <p class="reading-value"><span data-temperature>62</span><span class="reading-unit"> °C</span></p>
-                            <div class="reading-threshold">Umbral <strong>88 °C</strong></div>
-                        </div>
-                        <div class="meter-scale">
-                            <meter class="reading-meter" min="0" max="100" value="62" aria-label="Temperatura simulada en grados Celsius">62 de 100</meter>
-                        </div>
-                        <p class="screen-note" data-note>Alerta tras 5 s por encima del umbral</p>
-                        <p class="visually-hidden" role="status" data-announcement></p>
-                    </div>
-                    <div class="device-footer">
-                        <span class="device-screws" aria-hidden="true"><i></i><i></i></span>
-                        <button class="device-button" type="button" data-trigger hidden>Simular sobrecalentamiento</button>
-                        <div class="device-tools" data-device-tools hidden>
-                            <button type="button" data-rotate>Girar</button>
-                            <button type="button" data-explode aria-pressed="false">Ver capas</button>
-                        </div>
-                        <span class="visually-hidden" data-view-announcement role="status"></span>
-                        <small data-demo-requires-js>Activa JavaScript para probar la alerta.</small>
+                    <div class="interlude-flare interlude-flare-left" aria-hidden="true"></div>
+                    <div class="interlude-flare interlude-flare-right" aria-hidden="true"></div>
+                    <div class="interlude-flare interlude-flare-upper" aria-hidden="true"></div>
+                    <div class="interlude-flare interlude-flare-lower" aria-hidden="true"></div>
+                    <div class="interlude-inner">
+                        <h2 id="interlude-title"><span>Proyectos</span> <em>seleccionados</em></h2>
                     </div>
                 </div>
-                <figcaption class="bench-footer">
-                    <span>Demo de temperatura con un equipo</span>
-                    <a class="text-link" href="proyectos/monitor-industrial.html">Cómo lo construí</a>
-                </figcaption>
-            </figure>
-
-            <section class="lab-notes shell" id="anatomia" aria-labelledby="anatomia-title">
-                <h2 id="anatomia-title" class="visually-hidden">Anatomía del monitor</h2>
-                <article class="lab-step" data-lab-step="interface">
-                    <p class="eyebrow">Interfaz · React</p>
-                    <h3>Leer la señal.</h3>
-                    <p>La pantalla convierte las lecturas de cuatro equipos en estados que se pueden interpretar de un vistazo. Las actualizaciones llegan desde el servidor mediante Server-Sent Events.</p>
-                </article>
-                <article class="lab-step" data-lab-step="api">
-                    <p class="eyebrow">API · Node.js</p>
-                    <h3>Distinguir un pico de una alerta.</h3>
-                    <p>El servidor genera la telemetría y aplica las reglas por máquina. Si la temperatura baja al umbral durante la cuenta atrás, borra ese conteo.</p>
-                </article>
-                <article class="lab-step" data-lab-step="history">
-                    <p class="eyebrow">Histórico · SQLite</p>
-                    <h3>Volver a la lectura.</h3>
-                    <p>Las lecturas quedan guardadas por equipo. El panel puede consultar su histórico y mostrar cómo evolucionan la temperatura, la presión y la vibración.</p>
-                    <a class="text-link" href="proyectos/monitor-industrial.html">Leer el caso de Monitor Industrial</a>
-                </article>
             </section>
+
+            <div class="lab" data-lab>
+                <figure class="test-bench" aria-labelledby="bench-title" data-lab-step="monitor">
+                    <div class="bench-header">
+                        <div>
+                            <p class="eyebrow">Banco de pruebas</p>
+                            <h2 id="bench-title">Monitor Industrial</h2>
+                        </div>
+                        <span class="bench-label">Datos simulados</span>
+                    </div>
+                    <div class="device" id="monitor-demo" data-state="normal">
+                        <div class="device-view" data-device-view hidden>
+                            <canvas data-device-canvas aria-hidden="true"></canvas>
+                            <span class="view-caption" data-view-caption aria-hidden="true">Arrastra para girar el monitor</span>
+                        </div>
+                        <div class="device-header">
+                            <span class="device-label">Monitor Industrial</span>
+                            <span class="device-vents" aria-hidden="true"></span>
+                        </div>
+                        <div class="device-screen">
+                            <div class="screen-top">
+                                <span>M-01 · Temperatura</span>
+                                <span class="reading-state" data-reading-state>Normal</span>
+                            </div>
+                            <div class="screen-reading">
+                                <p class="reading-value"><span data-temperature>62</span><span class="reading-unit"> °C</span></p>
+                                <div class="reading-threshold">Umbral <strong>88 °C</strong></div>
+                            </div>
+                            <div class="meter-scale">
+                                <meter class="reading-meter" min="0" max="100" value="62" aria-label="Temperatura simulada en grados Celsius">62 de 100</meter>
+                            </div>
+                            <p class="screen-note" data-note>Alerta tras 5 s por encima del umbral</p>
+                            <p class="visually-hidden" role="status" data-announcement></p>
+                        </div>
+                        <div class="device-footer">
+                            <span class="device-screws" aria-hidden="true"><i></i><i></i></span>
+                            <button class="device-button" type="button" data-trigger hidden>Simular sobrecalentamiento</button>
+                            <div class="device-tools" data-device-tools hidden>
+                                <button type="button" data-rotate>Girar</button>
+                                <button type="button" data-explode aria-pressed="false">Ver capas</button>
+                            </div>
+                            <span class="visually-hidden" data-view-announcement role="status"></span>
+                            <small data-demo-requires-js>Activa JavaScript para probar la alerta.</small>
+                        </div>
+                    </div>
+                    <figcaption class="bench-footer">
+                        <span>Demo de temperatura con un equipo</span>
+                        <a class="text-link" href="proyectos/monitor-industrial.html">Cómo lo construí</a>
+                    </figcaption>
+                </figure>
+
+                <section class="lab-notes shell" id="anatomia" aria-labelledby="anatomia-title">
+                    <h2 id="anatomia-title" class="visually-hidden">Anatomía del monitor</h2>
+                    <article class="lab-step" data-lab-step="interface">
+                        <p class="eyebrow">Interfaz · React</p>
+                        <h3>Leer la señal.</h3>
+                        <p>La pantalla convierte las lecturas de cuatro equipos en estados que se pueden interpretar de un vistazo. Las actualizaciones llegan desde el servidor mediante Server-Sent Events.</p>
+                    </article>
+                    <article class="lab-step" data-lab-step="api">
+                        <p class="eyebrow">API · Node.js</p>
+                        <h3>Distinguir un pico de una alerta.</h3>
+                        <p>El servidor genera la telemetría y aplica las reglas por máquina. Si la temperatura baja al umbral durante la cuenta atrás, borra ese conteo.</p>
+                    </article>
+                    <article class="lab-step" data-lab-step="history">
+                        <p class="eyebrow">Histórico · SQLite</p>
+                        <h3>Volver a la lectura.</h3>
+                        <p>Las lecturas quedan guardadas por equipo. El panel puede consultar su histórico y mostrar cómo evolucionan la temperatura, la presión y la vibración.</p>
+                        <a class="text-link" href="proyectos/monitor-industrial.html">Leer el caso de Monitor Industrial</a>
+                    </article>
+                </section>
+            </div>
         </div>
 
         <section class="section work shell" id="proyectos" aria-labelledby="proyectos-title">
@@ -261,7 +250,12 @@
 
     <footer class="site-footer shell">
         <p>© 2026 Asier Rodríguez</p>
-        <a class="text-link" href="#inicio">Volver arriba</a>
+        <nav class="footer-nav" aria-label="Navegación">
+            <a class="text-link" href="#proyectos">Proyectos</a>
+            <a class="text-link" href="#perfil">Sobre mí</a>
+            <a class="text-link" href="#contacto">Contacto</a>
+            <a class="text-link" href="#inicio">Volver arriba</a>
+        </nav>
     </footer>
 </body>
 </html>

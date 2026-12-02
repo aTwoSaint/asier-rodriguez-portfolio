@@ -10,7 +10,7 @@ if (opening) {
     const brush = canvas.getContext('2d');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const words = [...stage.querySelectorAll('.opening-word')];
-    const titleExit = .46;
+    const titleExit = .67;
     const motes = Array.from({ length: 68 }, (_, index) => ({
         x: (index * 47 % 89) / 89,
         y: (index * 37 % 97) / 97,
@@ -27,6 +27,8 @@ if (opening) {
     let lastFrame = 0;
     let progress = 0;
     let targetProgress = 0;
+    let departure = 0;
+    let previousFade = -1;
     let needsMeasurement = true;
     let previousProgress = -1;
     let width = 0;
@@ -59,8 +61,7 @@ if (opening) {
 
     const clamp = (value) => Math.min(1, Math.max(0, value));
     const ease = (value) => value * value * (3 - 2 * value);
-    const cameraTravel = (value) => .24 * ease(clamp(value / .23))
-        + .76 * ease(clamp((value - .22) / .69));
+    const cameraTravel = (value) => ease(clamp(value / .96));
 
     function drawDust(progress, travel) {
         if (!brush) return;
@@ -73,8 +74,8 @@ if (opening) {
 
         brush.fillStyle = '#c9ffa3';
         for (const mote of motes) {
-            const x = (mote.x + travel * mote.depth * .37) * width;
-            const y = (mote.y + travel * mote.depth * .55) * height;
+            const x = (mote.x + travel * mote.depth * .17) * width;
+            const y = (mote.y + travel * mote.depth * .25) * height;
             const size = .5 + mote.depth * 1.65;
             brush.globalAlpha = visibility * (.14 + mote.depth * .44);
             brush.fillRect(x, y, size, size);
@@ -136,8 +137,10 @@ if (opening) {
     function render(time) {
         frame = 0;
         if (needsMeasurement) {
+            const bounds = opening.getBoundingClientRect();
             const distance = opening.offsetHeight - stage.offsetHeight;
-            targetProgress = distance > 0 ? clamp(-opening.getBoundingClientRect().top / distance) : 0;
+            targetProgress = distance > 0 ? clamp(-bounds.top / distance) : 0;
+            departure = clamp(1 - bounds.bottom / stage.offsetHeight);
             needsMeasurement = false;
         }
 
@@ -145,6 +148,11 @@ if (opening) {
         const settling = previousProgress !== -1 && Math.abs(progress - targetProgress) > .001;
         progress = settling ? progress + (targetProgress - progress) * factor : targetProgress;
         lastFrame = settling ? time : 0;
+        const nightFade = .42 * ease(clamp((progress - .69) / .31)) + .58 * ease(departure);
+        if (nightFade !== previousFade) {
+            stage.style.setProperty('--night-fade', nightFade.toFixed(4));
+            previousFade = nightFade;
+        }
         const progressChanged = progress !== previousProgress;
         if (progressChanged) {
             const travel = cameraTravel(progress);
@@ -185,6 +193,8 @@ if (opening) {
             frame = lastFrame = 0;
             stage.style.removeProperty('--journey');
             stage.style.removeProperty('--travel');
+            stage.style.removeProperty('--night-fade');
+            previousFade = -1;
             stage.removeAttribute('data-title-exited');
             releaseDepth();
             pointer = null;
