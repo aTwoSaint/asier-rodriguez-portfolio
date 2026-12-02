@@ -42,7 +42,7 @@ export function createOpeningDepth(canvas, image) {
     let renderedHeight = 0;
 
     return {
-        render(progress, width, height) {
+        render(travel, width, height) {
             if (!width || !height) return;
             if (width !== renderedWidth || height !== renderedHeight) {
                 renderedWidth = width;
@@ -53,9 +53,8 @@ export function createOpeningDepth(canvas, image) {
                 camera.updateProjectionMatrix();
             }
 
-            const travel = MathUtils.smoothstep(progress, 0, .9);
-            camera.position.set(.13 * travel, -.115 * travel, -1.02 * travel);
-            camera.rotation.y = MathUtils.degToRad(1.6) * travel;
+            camera.position.set(.42 * travel, -.24 * travel, -1.48 * travel);
+            camera.rotation.y = MathUtils.degToRad(3.2) * travel;
             renderer.render(scene, camera);
         },
         dispose() {

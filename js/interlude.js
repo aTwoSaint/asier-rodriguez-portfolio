@@ -6,7 +6,6 @@ const siteHeader = document.querySelector('.site-header-home');
 
 if (interlude && testLab && siteHeader) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const link = interlude.querySelector('a');
     const clamp = (value) => Math.min(1, Math.max(0, value));
     const smooth = (start, end, value) => {
         const t = clamp((value - start) / (end - start));
@@ -23,30 +22,28 @@ if (interlude && testLab && siteHeader) {
 
     function measure() {
         const height = window.innerHeight;
-        targetArrival = Math.max(0, Math.min(2.4, (height - interlude.getBoundingClientRect().top) / height));
-        targetPassage = Math.max(0, Math.min(1.16, (height - testLab.getBoundingClientRect().top) / height));
+        const bounds = interlude.getBoundingClientRect();
+        targetArrival = Math.min(2.5, Math.max(0, (height - bounds.top) / height));
+        targetPassage = clamp((height - testLab.getBoundingClientRect().top) / height);
+        interlude.toggleAttribute('data-stars-visible', bounds.top < height && bounds.bottom > 0);
         needsMeasurement = false;
     }
 
     function paint() {
-        const veil = smooth(.56, 1.13, passage);
-        const controls = smooth(.56, .99, passage);
-        const linkOut = smooth(.10, .45, passage);
+        const veil = smooth(.06, .48, passage).toFixed(3);
+        const controls = smooth(.17, .54, passage).toFixed(3);
+        const titleOut = smooth(1.66, 2.45, arrival);
 
-        interlude.style.setProperty('--title-in', smooth(.11, .83, arrival).toFixed(3));
-        interlude.style.setProperty('--word-in', smooth(.24, .97, arrival).toFixed(3));
-        interlude.style.setProperty('--stars-in', smooth(.02, .62, arrival).toFixed(3));
-        interlude.style.setProperty('--distance', (smooth(0, .85, arrival) * .28 + smooth(.06, 1.13, passage) * .72).toFixed(3));
-        interlude.style.setProperty('--title-back', smooth(.13, 1.04, passage).toFixed(3));
-        interlude.style.setProperty('--link-out', linkOut.toFixed(3));
-        // Retira el enlace cuando el monitor ya lo cubre y conserva su foco si está activo.
-        link.inert = targetPassage >= .49 && document.activeElement !== link;
+        interlude.style.setProperty('--title-in', smooth(.15, .95, arrival).toFixed(3));
+        interlude.style.setProperty('--word-in', smooth(.27, 1.09, arrival).toFixed(3));
+        interlude.style.setProperty('--stars-in', smooth(0, .63, arrival).toFixed(3));
+        interlude.style.setProperty('--distance', smooth(0, 2.5, arrival).toFixed(3));
+        interlude.style.setProperty('--title-out', titleOut.toFixed(3));
 
         for (const element of [testLab, siteHeader]) {
-            element.style.setProperty('--veil', veil.toFixed(3));
-            element.style.setProperty('--controls-in', controls.toFixed(3));
+            element.style.setProperty('--veil', veil);
+            element.style.setProperty('--controls-in', controls);
         }
-        testLab.style.setProperty('--ground', smooth(.97, 1.13, passage).toFixed(3));
     }
 
     function tick(time) {
@@ -81,7 +78,8 @@ if (interlude && testLab && siteHeader) {
         cancelAnimationFrame(frame);
         frame = lastFrame = 0;
         if (!enabled) {
-            link.inert = false;
+            interlude.removeAttribute('data-stars-visible');
+            for (const property of ['--stars-in', '--distance']) interlude.style.removeProperty(property);
             return;
         }
 
@@ -93,7 +91,6 @@ if (interlude && testLab && siteHeader) {
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
-    link.addEventListener('blur', () => { link.inert = targetPassage >= .49 && !reducedMotion.matches; });
     reducedMotion.addEventListener('change', syncMotion);
     syncMotion();
 }
