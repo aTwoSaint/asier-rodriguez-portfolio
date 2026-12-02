@@ -31,9 +31,10 @@ if (interlude && testLab) {
     function paint() {
         const titleOut = smooth(1.66, 2.45, arrival);
 
-        interlude.style.setProperty('--title-in', smooth(.15, .95, arrival).toFixed(3));
-        interlude.style.setProperty('--word-in', smooth(.27, 1.09, arrival).toFixed(3));
-        interlude.style.setProperty('--stars-in', smooth(0, .63, arrival).toFixed(3));
+        interlude.style.setProperty('--title-in', smooth(.19, .80, arrival).toFixed(3));
+        interlude.style.setProperty('--title-approach', smooth(.26, .98, arrival).toFixed(3));
+        interlude.style.setProperty('--word-in', smooth(.31, .92, arrival).toFixed(3));
+        interlude.style.setProperty('--stars-in', smooth(.02, .44, arrival).toFixed(3));
         interlude.style.setProperty('--distance', smooth(0, 2.5, arrival).toFixed(3));
         interlude.style.setProperty('--title-out', titleOut.toFixed(3));
         interlude.style.setProperty('--sky-out', smooth(.29, .92, passage).toFixed(3));
