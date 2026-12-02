@@ -4,10 +4,13 @@ const opening = document.querySelector('[data-opening]');
 
 if (opening) {
     const stage = opening.querySelector('[data-opening-stage]');
+    const photograph = stage.querySelector('.opening-landscape');
+    const depthCanvas = stage.querySelector('[data-opening-depth]');
     const canvas = opening.querySelector('[data-opening-dust]');
     const brush = canvas.getContext('2d');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const words = [...stage.querySelectorAll('.opening-word')];
+    const titleExit = .46;
     const motes = Array.from({ length: 68 }, (_, index) => ({
         x: (index * 47 % 89) / 89,
         y: (index * 37 % 97) / 97,
@@ -15,6 +18,9 @@ if (opening) {
     }));
 
     let glyphs = [];
+    let depth = null;
+    let depthLoading = false;
+    let noWebGL = !('WebGL2RenderingContext' in window);
     let pointer = null;
     let lightChanged = false;
     let frame = 0;
@@ -30,13 +36,10 @@ if (opening) {
             const spans = letters.map((character, index) => {
                 const letter = document.createElement('span');
                 const ink = document.createElement('span');
-                const side = (index / (letters.length - 1)) * 2 - 1;
 
                 letter.className = 'opening-letter';
                 letter.style.setProperty('--glyph', String(index));
                 letter.style.setProperty('--beat', String(beat++));
-                letter.style.setProperty('--side', String(side));
-                letter.style.setProperty('--rise', String(index % 3 - 1));
                 ink.className = 'opening-ink';
                 ink.textContent = character;
                 letter.append(ink);
@@ -98,6 +101,32 @@ if (opening) {
         glyphs.forEach((glyph, index) => glyph.style.setProperty('--glyph-light', intensities[index].toFixed(3)));
     }
 
+    function releaseDepth() {
+        delete stage.dataset.depth;
+        depth?.dispose();
+        depth = null;
+    }
+
+    function drawDepth(progress) {
+        if (depth) {
+            if (progress < .99) depth.render(progress, width, height);
+            return;
+        }
+
+        if (depthLoading || noWebGL || progress < .01 || progress >= .95) return;
+
+        depthLoading = true;
+        Promise.all([import('./opening-depth.js'), photograph.decode()]).then(([module]) => {
+            if (motion.matches || previousProgress >= .95) return;
+            depth = module.createOpeningDepth(depthCanvas, photograph);
+            depth.render(previousProgress, width, height);
+            stage.dataset.depth = '';
+        }).catch(() => {
+            noWebGL = true;
+            releaseDepth();
+        }).finally(() => { depthLoading = false; });
+    }
+
     function render() {
         frame = 0;
         const distance = opening.offsetHeight - stage.offsetHeight;
@@ -105,12 +134,13 @@ if (opening) {
         const progressChanged = progress !== previousProgress;
         if (progressChanged) {
             stage.style.setProperty('--journey', progress.toFixed(4));
-            stage.toggleAttribute('data-title-exited', progress >= .55);
+            stage.toggleAttribute('data-title-exited', progress >= titleExit);
             drawDust(progress);
             previousProgress = progress;
+            drawDepth(progress);
         }
 
-        if (lightChanged || (progressChanged && pointer && progress < .55)) drawLight();
+        if (lightChanged || (progressChanged && pointer && progress < titleExit)) drawLight();
     }
 
     function requestRender() {
@@ -137,6 +167,7 @@ if (opening) {
             frame = 0;
             stage.style.removeProperty('--journey');
             stage.removeAttribute('data-title-exited');
+            releaseDepth();
             pointer = null;
             drawLight();
             brush?.clearRect(0, 0, width, height);
@@ -153,7 +184,7 @@ if (opening) {
     stage.addEventListener('pointermove', (event) => {
         if (motion.matches || event.pointerType === 'touch') return;
         pointer = { x: event.clientX, y: event.clientY };
-        if (previousProgress >= .55) return;
+        if (previousProgress >= titleExit) return;
         lightChanged = true;
         requestRender();
     }, { passive: true });
@@ -168,6 +199,10 @@ if (opening) {
     window.addEventListener('scroll', requestRender, { passive: true });
     window.addEventListener('resize', () => {
         if (opening.hasAttribute('data-journey')) resize();
+    });
+    depthCanvas.addEventListener('webglcontextlost', () => {
+        noWebGL = true;
+        releaseDepth();
     });
     motion.addEventListener('change', syncMotion);
     syncMotion();

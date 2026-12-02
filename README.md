@@ -8,7 +8,9 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-La portada abre con mi nombre a pantalla completa. Las letras se desvanecen por turnos y su brillo sigue al puntero. Al bajar, el terreno y la niebla de una escena de visión nocturna se mueven en planos distintos. El recorrido desemboca en el banco de pruebas, donde el monitor 3D entra girando. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y las letras se pliegan al bajar. La escena de visión nocturna proyecta una fotografía de archivo sobre una malla con profundidad para que el terreno y el horizonte se muevan a velocidades distintas. Una pantalla de proyectos seleccionados da paso al banco de pruebas, donde el monitor 3D entra girando. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+
+La fotografía de la intro es de William Rider-Rider, Passchendaele, 1917, fondo PA-002167 de Library and Archives Canada. [Ficha y licencia en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Second_Battle_of_Passchendaele_-_Barbed_wire_and_Mud.jpg).
 
 El caso de Monitor Industrial incluye un cuaderno que se puede hojear y explica la regla temporizada y el flujo de datos.
 
@@ -19,6 +21,7 @@ index.html                          Portada, proyectos, perfil y contacto
 proyectos/monitor-industrial.html    Caso de estudio
 css/styles.css                       Estilos compartidos y carcasa del monitor
 js/opening.js                        Letras y capas de la intro vinculadas al scroll
+js/opening-depth.js                  Proyección y cámara 3D de la fotografía de archivo
 js/main.js                           Simulación de temperatura en la portada
 js/lab.js                            Interacción y navegación por las capas del monitor
 js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del monitor
@@ -67,4 +70,4 @@ Intento que se pueda usar bien con teclado, lector de pantalla y en el móvil:
 
 ## Tipografías
 
-Bricolage Grotesque y Space Grotesk para el contenido. La apertura usa Bodoni Moda, con archivos reducidos a los caracteres del nombre. Las tres familias tienen licencia SIL Open Font License 1.1 y las copias están en `fonts/`.
+Bricolage Grotesque y Space Grotesk para el contenido. La apertura usa Bodoni Moda, con archivos reducidos a los caracteres del nombre y de «Proyectos seleccionados». Las tres familias tienen licencia SIL Open Font License 1.1 y las copias están en `fonts/`.
