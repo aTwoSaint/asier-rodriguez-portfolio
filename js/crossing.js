@@ -1,0 +1,119 @@
+const crossing = document.querySelector('[data-crossing]');
+const stage = crossing.querySelector('[data-crossing-stage]');
+const canvas = stage.querySelector('[data-crossing-canvas]');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (value) => Math.min(1, Math.max(0, value));
+
+let scene;
+let loadStarted = false;
+let near = false;
+let frame = 0;
+let lastTime = 0;
+let needsMeasurement = true;
+let progress = 0;
+let target = 0;
+let renderedProgress = -1;
+
+function requestRender() {
+    if (near && !motion.matches && !frame) frame = requestAnimationFrame(render);
+}
+
+function render(time) {
+    frame = 0;
+    if (needsMeasurement) {
+        const height = stage.clientHeight;
+        const runway = height * .32;
+        const travel = crossing.offsetHeight - height;
+        target = clamp((runway - crossing.getBoundingClientRect().top) / (travel + runway));
+        needsMeasurement = false;
+    }
+
+    const remaining = target - progress;
+    const settling = target > 0 && target < 1 && Math.abs(remaining) > .001;
+    const delta = time - (lastTime || time - 16);
+    progress = settling ? progress + remaining * (1 - Math.exp(-delta / 90)) : target;
+    lastTime = settling ? time : 0;
+
+    stage.style.setProperty('--paper-edge', `${(progress * 161 - 30).toFixed(2)}%`);
+    stage.style.setProperty('--walker-x', `${(progress * 145 - 22.5).toFixed(2)}%`);
+    const finish = clamp((progress - .71) / .29);
+    stage.style.setProperty('--paper-settle', (finish * finish * (3 - 2 * finish)).toFixed(3));
+
+    if (scene && renderedProgress !== progress) {
+        scene.render(progress);
+        renderedProgress = progress;
+        if (!stage.hasAttribute('data-renderer')) stage.dataset.renderer = 'webgl';
+    }
+
+    if (settling) requestRender();
+}
+
+function update() {
+    needsMeasurement = true;
+    requestRender();
+}
+
+function resize() {
+    if (scene && stage.clientWidth && stage.clientHeight) {
+        scene.resize(stage.clientWidth, stage.clientHeight);
+        renderedProgress = -1;
+    }
+    update();
+}
+
+function load() {
+    if (loadStarted || motion.matches || !('WebGL2RenderingContext' in window)) return;
+    loadStarted = true;
+    import('./walk-scene.js').then(({ createWalkScene }) => {
+        if (motion.matches) {
+            loadStarted = false;
+            return;
+        }
+        scene = createWalkScene(canvas);
+        canvas.hidden = false;
+        resize();
+    }).catch(() => {
+        canvas.hidden = true;
+    });
+}
+
+function syncMotion() {
+    crossing.toggleAttribute('data-walk', !motion.matches);
+    if (motion.matches) {
+        cancelAnimationFrame(frame);
+        frame = lastTime = 0;
+        return;
+    }
+
+    if (near) load();
+    resize();
+}
+
+canvas.addEventListener('webglcontextlost', () => {
+    scene?.dispose();
+    scene = undefined;
+    canvas.hidden = true;
+    delete stage.dataset.renderer;
+}, { once: true });
+window.addEventListener('scroll', update, { passive: true });
+window.addEventListener('resize', resize, { passive: true });
+motion.addEventListener('change', syncMotion);
+syncMotion();
+
+function setNear(inView) {
+    near = inView;
+    if (near) {
+        load();
+        update();
+    } else {
+        cancelAnimationFrame(frame);
+        frame = lastTime = 0;
+    }
+}
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: '220px 0px' });
+    observer.observe(crossing);
+} else {
+    setNear(true);
+}

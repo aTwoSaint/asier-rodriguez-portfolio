@@ -53,8 +53,7 @@ export function createOpeningDepth(canvas, image) {
                 camera.updateProjectionMatrix();
             }
 
-            camera.position.set(.42 * travel, -.24 * travel, -1.48 * travel);
-            camera.rotation.y = MathUtils.degToRad(3.2) * travel;
+            camera.position.set(.23 * travel, -.035 * travel, 0);
             renderer.render(scene, camera);
         },
         dispose() {

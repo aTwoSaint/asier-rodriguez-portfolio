@@ -8,9 +8,11 @@ Puedes verla aquí: https://atwosaint.github.io/asier-rodriguez-portfolio/
 
 Es una web estática: solo HTML, CSS y JavaScript, sin frameworks y sin paso de compilación. No me hacía falta nada más, y así es fácil de abrir, tocar y desplegar.
 
-La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y las letras suben y se desvanecen al bajar. La escena de visión nocturna proyecta una fotografía de archivo sobre una malla con profundidad. El paisaje, la niebla y las partículas se desplazan a velocidades distintas. Las estrellas de «Proyectos seleccionados» se desvanecen a medida que el monitor 3D entra girando sobre el mismo fondo. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
+La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y las letras suben y se desvanecen al bajar. La escena de visión nocturna proyecta una fotografía de archivo sobre una malla con profundidad. El paisaje se desplaza lateralmente y se funde con «Proyectos seleccionados». Las estrellas se desvanecen a medida que el monitor 3D entra girando sobre el mismo fondo. Puedes girarlo, abrir su carcasa y simular una alerta de temperatura. En pantallas amplias, la escena acompaña el scroll mientras las piezas revelan la interfaz, la API y el histórico. La demo usa datos ficticios y funciona en el navegador.
 
 Tras el monitor, el fondo funde a violeta para presentar aTwoSaint, mi marca musical. Los CDs 3D flotan, se abren al bajar y cambian de inclinación con el puntero. Los reflejos y la serigrafía de los discos se generan en el navegador.
+
+Al salir de aTwoSaint, una zancada 3D cruza la pantalla de izquierda a derecha y deja paso a «Sobre mí».
 
 La fotografía de la intro es de William Rider-Rider, Passchendaele, 1917, fondo PA-002167 de Library and Archives Canada. [Ficha y licencia en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Second_Battle_of_Passchendaele_-_Barbed_wire_and_Mud.jpg).
 
@@ -29,6 +31,8 @@ js/lab.js                            Interacción y navegación por las capas de
 js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del monitor
 js/saint.js                          Carga y movimiento de la escena de aTwoSaint
 js/saint-discs.js                    Geometría, serigrafía y reflejos de los CDs
+js/crossing.js                       Transición vinculada al scroll hacia Sobre mí
+js/walk-scene.js                     Modelo y articulación de la pierna
 js/vendor/                           Three.js 0.180.0 y su licencia MIT
 assets/                              Imágenes de los proyectos
 fonts/                               Tipografías con sus licencias
