@@ -148,7 +148,7 @@ if (opening) {
         const settling = previousProgress !== -1 && Math.abs(progress - targetProgress) > .001;
         progress = settling ? progress + (targetProgress - progress) * factor : targetProgress;
         lastFrame = settling ? time : 0;
-        const nightFade = .42 * ease(clamp((progress - .69) / .31)) + .58 * ease(departure);
+        const nightFade = .24 * ease(clamp((progress - .64) / .36)) + .76 * ease(departure);
         if (nightFade !== previousFade) {
             stage.style.setProperty('--night-fade', nightFade.toFixed(4));
             previousFade = nightFade;
