@@ -3,6 +3,7 @@ const stage = crossing.querySelector('[data-crossing-stage]');
 const canvas = stage.querySelector('[data-crossing-canvas]');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value) => Math.min(1, Math.max(0, value));
+const smooth = (value) => value * value * (3 - 2 * value);
 
 let scene;
 let loadStarted = false;
@@ -34,10 +35,12 @@ function render(time) {
     progress = settling ? progress + remaining * (1 - Math.exp(-delta / 90)) : target;
     lastTime = settling ? time : 0;
 
-    stage.style.setProperty('--paper-edge', `${(progress * 161 - 30).toFixed(2)}%`);
     stage.style.setProperty('--walker-x', `${(progress * 145 - 22.5).toFixed(2)}%`);
-    const finish = clamp((progress - .71) / .29);
-    stage.style.setProperty('--paper-settle', (finish * finish * (3 - 2 * finish)).toFixed(3));
+    const finish = smooth(clamp((progress - .82) / .18));
+    stage.style.setProperty('--paper-settle', finish.toFixed(3));
+    stage.style.setProperty('--paper-mix', `${(finish * 100).toFixed(2)}%`);
+    stage.style.setProperty('--crossing-title', smooth(clamp((progress - .04) / .24)).toFixed(3));
+    stage.style.setProperty('--road-cover', smooth(clamp((target - .27) / .21)).toFixed(3));
 
     if (scene && renderedProgress !== progress) {
         scene.render(progress);

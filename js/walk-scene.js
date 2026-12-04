@@ -163,11 +163,47 @@ function floorShadow() {
     return shadow;
 }
 
+function poseLeg(leg, start, distance) {
+    const { phaseOffset, lane, joints, trousers, curve, shoe, shadow } = leg;
+    const stride = 2.18;
+    const cycle = .28 + distance / stride;
+    const step = cycle + phaseOffset;
+    const phase = step % 1;
+    const swing = MathUtils.smoothstep(phase, .61, 1);
+    const toe = .23 * (1 - MathUtils.smoothstep(phase, 0, .20))
+        - .34 * MathUtils.smoothstep(phase, .41, .69) + .57 * MathUtils.smoothstep(phase, .72, 1);
+    const lift = .47 * Math.sin(swing * Math.PI);
+    const hipX = start + distance;
+    const hipY = 2.956 + .028 * Math.cos(cycle * Math.PI * 4);
+    // El desfase alterna el apoyo. Al plantar el pie, su posición horizontal permanece fija.
+    const footX = start + (Math.floor(step) + swing + .025 - phaseOffset) * stride;
+    const footY = .273 + lift + Math.max(.71 * -toe, .26 * toe);
+    const dx = footX - hipX;
+    const dy = footY - hipY;
+    const separation = Math.hypot(dx, dy);
+    const along = (separation ** 2 + thighLength ** 2 - shinLength ** 2) / (2 * separation);
+    const bend = Math.sqrt(Math.max(0, thighLength ** 2 - along ** 2));
+    const kneeX = hipX + (dx * along - dy * bend) / separation;
+    const kneeY = hipY + (dy * along + dx * bend) / separation;
+
+    joints[0].set(hipX - .15, hipY + 1.38, lane * .86);
+    joints[1].set(hipX, hipY, lane);
+    joints[2].set(kneeX, kneeY, lane + .087);
+    joints[3].set(footX, footY + .066, lane);
+    updateTrouser(trousers.geometry, curve, lift);
+
+    shoe.position.set(footX, footY, lane);
+    shoe.rotation.set(0, -.10 + lane * .16, toe);
+    shadow.position.set(footX + .16, -.013, lane);
+    shadow.scale.set(1.48 + lift, .88 + lift, 1);
+    shadow.material.opacity = .85 - lift;
+}
+
 export function createWalkScene(canvas) {
     const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
     const camera = new OrthographicCamera(-1, 1, viewHeight / 2, -viewHeight / 2, .1, 30);
-    camera.position.set(0, 2.34, 9);
+    camera.position.set(-.69, 2.5, 9);
     camera.lookAt(0, 1.58, 0);
     const scene = new Scene();
     const front = new DirectionalLight('#ffe3ca', 2.45);
@@ -176,70 +212,61 @@ export function createWalkScene(canvas) {
     rim.position.set(-4, 2.2, -3);
     scene.add(new AmbientLight('#b7a5d0', 1.22), front, rim);
 
-    const trousers = new Mesh(trouserGeometry(), new MeshStandardMaterial({ map: fabricTexture(), roughness: .92 }));
-    const shoe = createShoe();
-    const shadow = floorShadow();
-    const joints = Array.from({ length: 4 }, () => new Vector3());
-    const curve = new CatmullRomCurve3(joints);
-    scene.add(shadow, trousers, shoe);
+    const fabric = fabricTexture();
+    const shoeModel = createShoe();
+    const shadowModel = floorShadow();
+    const legs = [-.34, .34].map((lane, index) => {
+        const trousers = new Mesh(trouserGeometry(), new MeshStandardMaterial({
+            color: index === 0 ? '#bcb1c8' : '#f7ecf6', map: fabric, roughness: .92,
+        }));
+        const shoe = index === 0 ? shoeModel : shoeModel.clone();
+        const shadow = index === 0 ? shadowModel : shadowModel.clone();
+        if (index !== 0) shadow.material = shadowModel.material.clone();
+        const joints = Array.from({ length: 4 }, () => new Vector3());
+        const curve = new CatmullRomCurve3(joints);
+        scene.add(shadow, trousers, shoe);
+        return { phaseOffset: index * .5, lane, joints, trousers, curve, shoe, shadow };
+    });
     let viewWidth = 1;
 
     return {
         resize(width, height) {
-            viewWidth = viewHeight * width / height;
+            const aspect = width / height;
+            const distance = 1 + .23 * (1 - MathUtils.smoothstep(aspect, .58, 1));
+            const frameHeight = viewHeight * distance;
+            const centerY = 1.58 * distance;
+            viewWidth = frameHeight * aspect;
             camera.left = -viewWidth / 2;
             camera.right = viewWidth / 2;
+            camera.top = frameHeight / 2;
+            camera.bottom = -frameHeight / 2;
+            camera.position.y = centerY + .92;
+            camera.lookAt(0, centerY, 0);
             camera.updateProjectionMatrix();
             renderer.setSize(width, height, false);
         },
 
         render(progress) {
-            const distance = (viewWidth + 2.65) * progress;
-            const start = -viewWidth / 2 - 1.32;
-            const stride = 2.18;
-            const cycle = .28 + distance / stride;
-            const phase = cycle % 1;
-            const swing = MathUtils.smoothstep(phase, .61, 1);
-            const toe = .23 * (1 - MathUtils.smoothstep(phase, 0, .20))
-                - .34 * MathUtils.smoothstep(phase, .41, .69) + .57 * MathUtils.smoothstep(phase, .72, 1);
-            const lift = .47 * Math.sin(swing * Math.PI);
-            const hipX = start + distance;
-            const hipY = 2.956 + .028 * Math.cos(phase * Math.PI * 4);
-            const footX = start + (Math.floor(cycle) + swing + .025) * stride;
-            const footY = .273 + lift + Math.max(.71 * -toe, .26 * toe);
-            const dx = footX - hipX;
-            const dy = footY - hipY;
-            const separation = Math.hypot(dx, dy);
-            // Triangula la rodilla entre la cadera y el pie, con el apoyo fijo durante la pisada.
-            const along = (separation ** 2 + thighLength ** 2 - shinLength ** 2) / (2 * separation);
-            const bend = Math.sqrt(Math.max(0, thighLength ** 2 - along ** 2));
-            const kneeX = hipX + (dx * along - dy * bend) / separation;
-            const kneeY = hipY + (dy * along + dx * bend) / separation;
-
-            joints[0].set(hipX - .15, hipY + .83, -.044);
-            joints[1].set(hipX, hipY, 0);
-            joints[2].set(kneeX, kneeY, .102);
-            joints[3].set(footX, footY + .066, 0);
-            updateTrouser(trousers.geometry, curve, lift);
-
-            shoe.position.set(footX, footY, 0);
-            shoe.rotation.set(0, -.10, toe);
-            shadow.position.set(footX + .16, -.013, 0);
-            shadow.scale.set(1.48 + lift, .88 + lift, 1);
-            shadow.material.opacity = .85 - lift;
+            const distance = (viewWidth + 3.1) * progress;
+            const start = -viewWidth / 2 - 1.55;
+            legs.forEach((leg) => poseLeg(leg, start, distance));
             renderer.render(scene, camera);
         },
 
         dispose() {
+            const geometries = new Set();
             const materials = new Set();
+            const textures = new Set();
             scene.traverse((object) => {
-                object.geometry?.dispose();
+                if (object.geometry) geometries.add(object.geometry);
                 if (object.material) materials.add(object.material);
             });
+            for (const geometry of geometries) geometry.dispose();
             for (const material of materials) {
-                material.map?.dispose();
+                if (material.map) textures.add(material.map);
                 material.dispose();
             }
+            for (const texture of textures) texture.dispose();
             renderer.dispose();
         },
     };

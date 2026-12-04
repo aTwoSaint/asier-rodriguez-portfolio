@@ -12,7 +12,7 @@ La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y 
 
 Tras el monitor, el fondo funde a violeta para presentar aTwoSaint, mi marca musical. Los CDs 3D flotan, se abren al bajar y cambian de inclinación con el puntero. Los reflejos y la serigrafía de los discos se generan en el navegador.
 
-Al salir de aTwoSaint, una zancada 3D cruza la pantalla de izquierda a derecha y deja paso a «Sobre mí».
+Los CDs se desvanecen mientras entra «Sobre mí». Dos piernas articuladas caminan por delante del título pintado en blanco y negro. El perfil permite saltar a experiencia, formación, competencias o idiomas y desplegar el flujo de la aplicación y las herramientas que uso.
 
 La fotografía de la intro es de William Rider-Rider, Passchendaele, 1917, fondo PA-002167 de Library and Archives Canada. [Ficha y licencia en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Second_Battle_of_Passchendaele_-_Barbed_wire_and_Mud.jpg).
 
