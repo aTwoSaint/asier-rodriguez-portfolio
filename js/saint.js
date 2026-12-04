@@ -27,8 +27,10 @@ function render(time) {
     const still = motion.matches;
     if (dirty) {
         const height = window.innerHeight;
-        const { top, height: length } = saint.getBoundingClientRect();
+        const { top, bottom, height: length } = saint.getBoundingClientRect();
         targetProgress = still ? .56 : clamp((height * .92 - top) / Math.max(height, length - height * .28));
+        const exit = still ? 0 : clamp(1 - bottom / (height * .81));
+        saint.style.setProperty('--saint-exit', (exit * exit * (3 - 2 * exit)).toFixed(3));
         dirty = false;
     }
 
