@@ -1294,18 +1294,21 @@ button { font: inherit; }
 }
 
 @media (max-width: 52rem) {
+    .saint { padding-block: 8svh 3svh; }
+    .saint[data-orbit] { min-height: 120svh; margin-bottom: -34svh; }
+
     .saint-stage {
         grid-template-rows: auto auto;
         align-content: center;
-        min-height: 94svh;
-        padding-block: 2rem;
+        min-height: 76svh;
+        padding-block: 1.25rem;
     }
 
     .saint-copy { grid-area: 1 / 1; }
     .saint-art {
         grid-area: 2 / 1;
         width: 100%;
-        height: clamp(17rem, 52svh, 32rem);
+        height: clamp(15rem, 44svh, 29rem);
     }
 
     .saint-copy h2 { font-size: clamp(3.3rem, 12vw, 6.7rem); }
@@ -1330,6 +1333,10 @@ button { font: inherit; }
 .profile-crossing {
     --walker-x: 52%;
     --crossing-end: 0;
+    --crossing-lead: .32;
+    --crossing-span: 214svh;
+    --crossing-frame: 100svh;
+    --crossing-floor: transparent;
     background: #100c19;
 }
 
@@ -1340,12 +1347,13 @@ button { font: inherit; }
     overflow: hidden;
     overflow: clip;
     background:
+        linear-gradient(180deg, transparent 74%, var(--crossing-floor)),
         radial-gradient(ellipse at 62% 76%, #35283dae, transparent 61%),
         linear-gradient(180deg, rgb(16 12 25 / var(--road-cover, 1)), #100c19 27svh, #1d1822 51svh, var(--profile-bg));
 }
 
 .profile-crossing[data-walk] {
-    min-height: 214svh;
+    min-height: var(--crossing-span);
     background: none;
 }
 
@@ -1355,7 +1363,7 @@ button { font: inherit; }
     --road-cover: 0;
     position: sticky;
     top: 0;
-    min-height: 100svh;
+    min-height: var(--crossing-frame);
 }
 
 .crossing-road,
@@ -1457,6 +1465,19 @@ button { font: inherit; }
     background:
         radial-gradient(ellipse at 8% 30%, #2d243244, transparent 54%),
         var(--profile-bg);
+}
+
+@media (max-width: 52rem) {
+    .profile-crossing {
+        --crossing-lead: .60;
+        --crossing-span: 152svh;
+        --crossing-frame: 71svh;
+        --crossing-floor: var(--profile-bg);
+    }
+
+    .crossing-road { mask-image: linear-gradient(180deg, #000 84%, transparent); }
+    .crossing-title { inset-block-end: 27%; }
+    .profile-content { scroll-margin-top: clamp(7.5rem, 24svh, 13rem); }
 }
 
 .profile-content :focus-visible,

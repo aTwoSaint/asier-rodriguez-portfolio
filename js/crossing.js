@@ -13,6 +13,7 @@ let lastTime = 0;
 let needsMeasurement = true;
 let progress = 0;
 let target = 0;
+let pinPoint = 0;
 let renderedProgress = -1;
 
 function requestRender() {
@@ -23,9 +24,12 @@ function render(time) {
     frame = 0;
     if (needsMeasurement) {
         const height = stage.clientHeight;
-        const runway = height * .32;
+        const lead = Number(getComputedStyle(crossing).getPropertyValue('--crossing-lead'));
+        const runway = height * lead;
         const travel = crossing.offsetHeight - height;
-        target = clamp((runway - crossing.getBoundingClientRect().top) / (travel + runway));
+        const span = travel + runway;
+        pinPoint = runway / span;
+        target = clamp((runway - crossing.getBoundingClientRect().top) / span);
         needsMeasurement = false;
     }
 
@@ -39,7 +43,7 @@ function render(time) {
     const finish = smooth(clamp((progress - .77) / .23));
     stage.style.setProperty('--crossing-end', finish.toFixed(3));
     stage.style.setProperty('--crossing-title', smooth(clamp((progress - .04) / .24)).toFixed(3));
-    stage.style.setProperty('--road-cover', smooth(clamp((target - .22) / .18)).toFixed(3));
+    stage.style.setProperty('--road-cover', smooth(clamp((target - pinPoint) / .18)).toFixed(3));
 
     if (scene && renderedProgress !== progress) {
         scene.render(progress);
