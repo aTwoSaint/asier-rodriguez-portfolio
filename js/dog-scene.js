@@ -1,7 +1,7 @@
 import {
     AmbientLight, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, DirectionalLight,
-    ExtrudeGeometry, Group, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, OrthographicCamera,
-    PlaneGeometry, Scene, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, WebGLRenderer,
+    Group, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, OrthographicCamera,
+    PlaneGeometry, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer,
 } from './vendor/three.module.min.js';
 
 const sides = 28;
@@ -59,11 +59,26 @@ function curve(points) {
     return new CatmullRomCurve3(points, false, 'catmullrom', .45);
 }
 
-function loft(profile, material) {
+function loft(profile, material, roundness = 1) {
     const geometry = newSurface();
-    const centers = curve(profile.map(([x, y]) => new Vector3(x, y, 0)));
-    const radii = curve(profile.map(([, , height, width]) => new Vector3(height, width)));
-    shapeSurface(geometry, centers, radii);
+    const outline = curve(profile.map(([x, lower, upper]) => new Vector3(x, lower, upper)));
+    const widths = curve(profile.map(([, , , width]) => new Vector3(width, 0, 0)));
+    const coordinates = geometry.attributes.position;
+    for (let row = 0; row < rings; row++) {
+        const t = row / (rings - 1);
+        const { x, y: lower, z: upper } = outline.getPoint(t);
+        const width = Math.max(.002, widths.getPoint(t).x);
+        for (let side = 0; side < sides; side++) {
+            const angle = side / sides * Math.PI * 2;
+            const height = Math.cos(angle);
+            const cross = Math.sin(angle);
+            coordinates.setXYZ(row * sides + side, x,
+                (lower + upper) / 2 + (upper - lower) / 2 * Math.sign(height) * Math.abs(height) ** roundness,
+                width * Math.sign(cross) * Math.abs(cross) ** roundness);
+        }
+    }
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
     return new Mesh(geometry, material);
 }
 
@@ -80,15 +95,15 @@ function animatedSkin(widths, material) {
     };
 }
 
-function createEar(material) {
-    const shape = new Shape();
-    shape.moveTo(-.15, .16);
-    shape.bezierCurveTo(.14, .29, .215, .035, .14, -.155);
-    shape.bezierCurveTo(.10, -.29, -.022, -.38, -.144, -.296);
-    shape.bezierCurveTo(-.26, -.21, -.29, .04, -.15, .16);
-    return new Mesh(new ExtrudeGeometry(shape, {
-        depth: .045, bevelSize: .038, bevelThickness: .034, bevelSegments: 3, steps: 1,
-    }), material);
+function createEar(material, side) {
+    const ear = animatedSkin([[.026, .016], [.153, .046], [.145, .043], [.096, .027], [.005, .006]], material);
+    ear.points[0].set(-.045, .045, 0);
+    ear.points[1].set(-.095, -.077, side * .058);
+    ear.points[2].set(-.097, -.237, side * .098);
+    ear.points[3].set(-.026, -.363, side * .112);
+    ear.points[4].set(.047, -.417, side * .085);
+    ear.update();
+    return ear.mesh;
 }
 
 function createShadow() {
@@ -115,13 +130,12 @@ function createDog() {
     const torso = new Group();
     const head = new Group();
     const orb = new SphereGeometry(1, 28, 20);
-    const coat = new MeshStandardMaterial({ color: '#17171d', roughness: .54 });
-    const farCoat = new MeshStandardMaterial({ color: '#101018', roughness: .57 });
-    const earCoat = new MeshStandardMaterial({ color: '#12111a', roughness: .67 });
-    const noseLeather = new MeshStandardMaterial({ color: '#0d0e12', roughness: .28 });
-    const iris = new MeshStandardMaterial({ color: '#754827', roughness: .36 });
-    const collarLeather = new MeshStandardMaterial({ color: '#714b47', roughness: .64 });
-    const brass = new MeshStandardMaterial({ color: '#b98650', roughness: .33, metalness: .45 });
+    const coat = new MeshStandardMaterial({ color: '#18191d', roughness: .74 });
+    const farCoat = new MeshStandardMaterial({ color: '#131417', roughness: .76 });
+    const earCoat = new MeshStandardMaterial({ color: '#141518', roughness: .79 });
+    const noseLeather = new MeshStandardMaterial({ color: '#101113', roughness: .37 });
+    const nostril = new MeshStandardMaterial({ color: '#07080b', roughness: .8 });
+    const iris = new MeshStandardMaterial({ color: '#69492e', roughness: .44 });
 
     function ellipsoid(material, x, y, z, width, height, depth) {
         const mesh = new Mesh(orb, material);
@@ -131,49 +145,53 @@ function createDog() {
     }
 
     const body = loft([
-        [-1.46, 1.04, .02, .02], [-1.28, 1.08, .37, .31], [-.91, 1.09, .49, .43],
-        [-.53, 1.10, .535, .51], [-.06, 1.10, .57, .54], [.48, 1.15, .59, .51],
-        [.86, 1.21, .53, .43], [1.12, 1.27, .42, .34], [1.29, 1.39, .25, .23],
-        [1.43, 1.47, .015, .015],
+        [-1.44, 1.12, 1.14, .018], [-1.33, .90, 1.56, .28], [-1.13, .73, 1.66, .40],
+        [-.80, .78, 1.69, .449], [-.40, .689, 1.69, .498], [.05, .622, 1.71, .52],
+        [.48, .592, 1.76, .49], [.75, .637, 1.794, .428], [.94, .76, 1.845, .367],
+        [1.13, 1.035, 1.95, .309], [1.26, 1.32, 1.985, .267], [1.41, 1.56, 1.84, .105],
+        [1.46, 1.68, 1.71, .009],
     ], coat);
     const face = loft([
-        [-.43, -.045, .03, .03], [-.28, .04, .32, .27], [-.09, .09, .377, .356],
-        [.12, .10, .36, .347], [.27, .04, .317, .316], [.39, -.062, .248, .284],
-        [.53, -.106, .187, .252], [.67, -.11, .16, .221], [.76, -.105, .083, .137],
-    ], coat);
-    head.add(face, ellipsoid(noseLeather, .711, -.054, 0, .117, .100, .193));
-    head.position.set(1.13, 1.52, 0);
+        [-.38, -.083, -.069, .015], [-.275, -.255, .145, .251],
+        [-.124, -.277, .263, .355], [.06, -.275, .262, .354], [.231, -.24, .228, .318],
+        [.325, -.222, .108, .274], [.401, -.247, .025, .248],
+        [.537, -.242, .011, .227], [.663, -.207, .017, .195], [.71, -.161, -.019, .13],
+    ], coat, .77);
+    const snout = loft([
+        [.58, -.126, -.027, .11], [.648, -.158, .012, .192],
+        [.721, -.152, -.004, .173], [.755, -.122, -.035, .119], [.763, -.075, -.068, .013],
+    ], noseLeather, .75);
+    head.add(face, snout);
+    head.position.set(1.12, 1.84, 0);
 
     const ears = [-1, 1].map((side) => {
-        const ear = createEar(earCoat);
-        ear.position.set(-.13, .059, side * .283);
-        ear.rotation.x = side * -.22;
+        const ear = createEar(earCoat, side);
+        ear.position.set(-.081, .134, side * .297);
+        ear.rotation.x = side * -.08;
         head.add(ear);
         head.add(
-            ellipsoid(noseLeather, .246, .118, side * .302, .062, .046, .024),
-            ellipsoid(iris, .260, .120, side * .322, .033, .027, .014),
-            ellipsoid(noseLeather, .272, .119, side * .332, .017, .017, .008),
+            ellipsoid(nostril, .725, -.065, side * .131, .028, .023, .013),
+            ellipsoid(nostril, .243, .071, side * .29, .064, .032, .027),
+            ellipsoid(iris, .256, .072, side * .308, .03, .021, .014),
+            ellipsoid(nostril, .270, .073, side * .317, .016, .017, .008),
         );
-        const mouth = loft([[.32, -.218, .004, .004], [.51, -.237, .015, .01], [.697, -.204, .006, .006]], noseLeather);
-        mouth.position.z = side * .178;
-        head.add(mouth);
+        const mouth = animatedSkin([[.003, .003], [.010, .008], [.006, .006], [.003, .003]], nostril);
+        mouth.points[0].set(.312, -.196, side * .190);
+        mouth.points[1].set(.441, -.187, side * .216);
+        mouth.points[2].set(.571, -.180, side * .195);
+        mouth.points[3].set(.679, -.156, side * .156);
+        mouth.update();
+        head.add(mouth.mesh);
         return ear;
     });
 
-    const collar = new Mesh(new TorusGeometry(.334, .028, 10, 48), collarLeather);
-    collar.position.set(1.117, 1.297, 0);
-    collar.rotation.y = Math.PI / 2;
-    collar.rotation.z = .29;
-    collar.scale.x = 1.22;
-    const tag = ellipsoid(brass, 1.192, 1.005, .291, .061, .082, .026);
-
-    const tail = animatedSkin([[.146, .138], [.125, .119], [.079, .079], [.007, .007]], coat);
-    torso.add(body, collar, tag, tail.mesh, head);
+    const tail = animatedSkin([[.149, .142], [.131, .123], [.078, .080], [.018, .017]], coat);
+    torso.add(body, tail.mesh, head);
     const legs = [
         { x: -.96, z: -.319, phase: 0, front: false },
-        { x: .79, z: -.333, phase: .75, front: true },
+        { x: .67, z: -.333, phase: .75, front: true },
         { x: -.96, z: .319, phase: .50, front: false },
-        { x: .79, z: .333, phase: .25, front: true },
+        { x: .67, z: .333, phase: .25, front: true },
     ].map((leg) => {
         const material = leg.z < 0 ? farCoat : coat;
         const skin = animatedSkin(leg.front
@@ -188,19 +206,19 @@ function createDog() {
     return {
         root,
         pose(distance) {
-            const stride = 1.34;
+            const stride = 1.52;
             const beat = distance / stride;
             const liftBody = .025 * Math.sin(beat * 4 * Math.PI);
             torso.position.y = liftBody;
-            head.rotation.z = .024 * Math.sin(beat * 4 * Math.PI + .54);
+            head.rotation.z = .019 * Math.sin(beat * 4 * Math.PI + .54);
             ears.forEach((ear, index) => {
-                ear.rotation.z = -.095 + .06 * Math.sin(beat * 4 * Math.PI + index * .85);
+                ear.rotation.z = -.17 + .045 * Math.sin(beat * 4 * Math.PI + index * .85);
             });
             const wag = Math.sin(beat * 3.2);
-            tail.points[0].set(-1.27, 1.266, 0);
-            tail.points[1].set(-1.6, 1.235, wag * .07);
-            tail.points[2].set(-1.95, 1.09, wag * .24);
-            tail.points[3].set(-2.24, 1.14 + .08 * wag, wag * .37);
+            tail.points[0].set(-1.233, 1.425, 0);
+            tail.points[1].set(-1.62, 1.395, wag * .092);
+            tail.points[2].set(-1.97, 1.35, wag * .218);
+            tail.points[3].set(-2.28, 1.36 + .05 * wag, wag * .325);
             tail.update();
 
             for (const { x, z, phase: offset, front, skin, paw } of legs) {
@@ -211,10 +229,10 @@ function createDog() {
                 // Durante el apoyo, la pata compensa el avance del cuerpo.
                 const footX = x + (Math.floor(step) + swing + .31 - step) * stride;
                 const footY = .098 + lift;
-                const bend = front ? -.12 : .245;
-                skin.points[0].set(x, 1.15 + liftBody, z * .57);
-                skin.points[1].set(x * .68 + footX * .32 + bend, .707 + lift * .45, z);
-                skin.points[2].set(footX - .09, footY + .238 + lift * .12, z);
+                const bend = front ? -.08 : .225;
+                skin.points[0].set(x, 1.24 + liftBody, z * .57);
+                skin.points[1].set(x * .72 + footX * .28 + bend, (front ? .688 : .785) + lift * .45, z);
+                skin.points[2].set(footX - (front ? .045 : .155), footY + .265 + lift * .12, z);
                 skin.points[3].set(footX - .048, footY + .025, z);
                 skin.update();
                 paw.position.set(footX + .029, footY, z);
@@ -231,9 +249,9 @@ export function createDogScene(canvas) {
     const scene = new Scene();
     const dog = createDog();
     const shadow = createShadow();
-    const key = new DirectionalLight('#f0d7b8', 3.05);
+    const key = new DirectionalLight('#f5e5d7', 3.25);
     key.position.set(3.2, 4.7, 5);
-    const rim = new DirectionalLight('#c3a6ff', 3.5);
+    const rim = new DirectionalLight('#ccc1e6', 3.1);
     rim.position.set(-3.3, 3.8, -4.1);
     scene.add(dog.root, shadow, key, rim, new AmbientLight('#b7c8e4', 1.26));
 
@@ -249,7 +267,7 @@ export function createDogScene(canvas) {
             camera.right = viewWidth / 2;
             camera.top = frameHeight / 2;
             camera.bottom = -frameHeight / 2;
-            camera.position.set(1.55, centerY + .83, 10);
+            camera.position.set(2.4, centerY + 1.0, 10);
             camera.lookAt(0, centerY, 0);
             camera.updateProjectionMatrix();
             renderer.setSize(width, height, false);

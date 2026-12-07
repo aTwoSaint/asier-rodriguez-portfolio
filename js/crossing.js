@@ -32,15 +32,14 @@ function render(time) {
     const remaining = target - progress;
     const settling = target > 0 && target < 1 && Math.abs(remaining) > .001;
     const delta = time - (lastTime || time - 16);
-    progress = settling ? progress + remaining * (1 - Math.exp(-delta / 90)) : target;
+    progress = settling ? progress + remaining * (1 - Math.exp(-delta / 120)) : target;
     lastTime = settling ? time : 0;
 
     stage.style.setProperty('--walker-x', `${(progress * 188 - 44).toFixed(2)}%`);
-    const finish = smooth(clamp((progress - .82) / .18));
-    stage.style.setProperty('--paper-settle', finish.toFixed(3));
-    stage.style.setProperty('--paper-mix', `${(finish * 100).toFixed(2)}%`);
+    const finish = smooth(clamp((progress - .77) / .23));
+    stage.style.setProperty('--crossing-end', finish.toFixed(3));
     stage.style.setProperty('--crossing-title', smooth(clamp((progress - .04) / .24)).toFixed(3));
-    stage.style.setProperty('--road-cover', smooth(clamp((target - .27) / .21)).toFixed(3));
+    stage.style.setProperty('--road-cover', smooth(clamp((target - .22) / .18)).toFixed(3));
 
     if (scene && renderedProgress !== progress) {
         scene.render(progress);
