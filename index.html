@@ -168,7 +168,7 @@
                     <div class="crossing-paper" aria-hidden="true"></div>
                     <h2 class="crossing-title" id="perfil-title">Sobre <em>mí</em></h2>
                     <div class="crossing-art" aria-hidden="true">
-                        <img class="crossing-poster" src="assets/paso.webp" width="510" height="660" loading="lazy" decoding="async" alt="">
+                        <img class="crossing-poster" src="assets/labrador.webp" width="573" height="252" loading="lazy" decoding="async" alt="">
                         <canvas data-crossing-canvas hidden></canvas>
                     </div>
                 </div>
@@ -176,9 +176,13 @@
 
             <div class="profile-content" id="perfil" tabindex="-1">
                 <div class="profile-intro shell">
-                    <p class="profile-statement">Me gusta convertir datos en interfaces que se entiendan de un vistazo.</p>
                     <div>
-                        <p>Soy Asier Rodríguez, Técnico Superior en Desarrollo de Aplicaciones Web. Desarrollo interfaces y las conecto con APIs. Ahora estudio analítica de datos, conocimiento e IA en la UOC y busco mi primera oportunidad como desarrollador web junior.</p>
+                        <p class="eyebrow">Asier Rodríguez</p>
+                        <p class="profile-statement">Desarrollo web <em>y datos.</em></p>
+                    </div>
+                    <div class="profile-bio">
+                        <p>Soy Técnico Superior en Desarrollo de Aplicaciones Web. Desarrollo interfaces y las conecto con APIs.</p>
+                        <p>Estudio analítica de datos, conocimiento e IA en la UOC y busco mi primera oportunidad como desarrollador web junior.</p>
                         <nav class="profile-index" aria-label="Explorar Sobre mí">
                             <a class="text-link" href="#experiencia">Experiencia</a>
                             <a class="text-link" href="#formacion">Formación</a>
@@ -189,68 +193,72 @@
                 </div>
 
                 <div class="profile-details shell">
-                    <div class="profile-column">
-                        <section class="profile-block" id="experiencia" aria-labelledby="experiencia-title">
-                            <h3 id="experiencia-title">Experiencia</h3>
-                            <p class="eyebrow">Bic Graphic · Oct. 2024 – Ene. 2025</p>
+                    <section class="profile-block profile-experience" id="experiencia" aria-labelledby="experiencia-title">
+                        <h3 id="experiencia-title">Experiencia</h3>
+                        <div class="profile-role">
                             <h4>Prácticas de desarrollo web</h4>
-                            <p>Con orientación de un responsable, desarrollé una interfaz en React para buscar y gestionar registros. Conecté el frontend a una API en Node.js con SQLite y participé en las pruebas con Mocha y Postman.</p>
-                            <details class="profile-fold">
-                                <summary>Flujo de la aplicación</summary>
-                                <ol class="data-flow">
-                                    <li>Interfaz de registros</li>
-                                    <li>API en Node.js</li>
-                                    <li>SQLite</li>
-                                </ol>
-                                <p class="secondary-note">Esquema del flujo. La aplicación interna es privada y el acceso estaba restringido a usuarios autorizados.</p>
-                            </details>
-                        </section>
+                            <p class="profile-meta">Bic Graphic · Oct. 2024 – Ene. 2025</p>
+                        </div>
+                        <ul class="profile-tasks">
+                            <li>Desarrollé una interfaz en <strong>React</strong> para buscar y gestionar registros, con orientación de un responsable.</li>
+                            <li>Conecté la interfaz a una API en <strong>Node.js</strong> con SQLite.</li>
+                            <li>Participé en las pruebas con <strong>Mocha y Postman</strong>.</li>
+                        </ul>
+                        <details class="profile-fold">
+                            <summary>Flujo de la aplicación</summary>
+                            <ol class="data-flow">
+                                <li>Interfaz de registros</li>
+                                <li>API en Node.js</li>
+                                <li>SQLite</li>
+                            </ol>
+                            <p class="secondary-note">La aplicación interna es privada. El acceso estaba restringido a usuarios autorizados.</p>
+                        </details>
+                    </section>
 
-                        <section class="profile-block" id="competencias" aria-labelledby="competencias-title">
-                            <h3 id="competencias-title">Competencias</h3>
-                            <details class="profile-fold" open>
-                                <summary>Web e interfaces</summary>
-                                <p>HTML, CSS, JavaScript, React, Next.js y fundamentos de Vue.js</p>
-                            </details>
-                            <details class="profile-fold">
-                                <summary>Backend y datos</summary>
-                                <p>Node.js, Java, SQL, SQLite, MySQL, PostgreSQL y fundamentos de PHP</p>
-                            </details>
-                            <details class="profile-fold">
-                                <summary>Pruebas y herramientas</summary>
-                                <p>Mocha, Postman, Git y GitHub</p>
-                            </details>
-                        </section>
-                    </div>
+                    <section class="profile-block profile-education" id="formacion" aria-labelledby="formacion-title">
+                        <h3 id="formacion-title">Formación</h3>
+                        <ul class="record-list">
+                            <li>
+                                <p class="profile-meta">2026 – Actualidad · UOC</p>
+                                <h4>Preguntas analíticas, datos, conocimiento e IA</h4>
+                            </li>
+                            <li>
+                                <p class="profile-meta">2022–2025 · INS Vidal i Barraquer</p>
+                                <h4>CFGS en Desarrollo de Aplicaciones Web</h4>
+                            </li>
+                            <li>
+                                <p class="profile-meta">2020–2022 · INS La Mar de la Frau</p>
+                                <h4>Bachillerato de Ciencias y Tecnología</h4>
+                            </li>
+                        </ul>
+                    </section>
 
-                    <div class="profile-column">
-                        <section class="profile-block" id="formacion" aria-labelledby="formacion-title">
-                            <h3 id="formacion-title">Formación</h3>
-                            <ul class="record-list">
-                                <li>
-                                    <p class="eyebrow">UOC · 2026 – Actualidad</p>
-                                    <h4>Preguntas analíticas, datos, conocimiento e IA</h4>
-                                </li>
-                                <li>
-                                    <p class="eyebrow">INS Vidal i Barraquer · 2022–2025</p>
-                                    <h4>CFGS en Desarrollo de Aplicaciones Web</h4>
-                                </li>
-                                <li>
-                                    <p class="eyebrow">INS La Mar de la Frau · 2020–2022</p>
-                                    <h4>Bachillerato de Ciencias y Tecnología</h4>
-                                </li>
-                            </ul>
-                        </section>
+                    <section class="profile-block profile-skills" id="competencias" aria-labelledby="competencias-title">
+                        <h3 id="competencias-title">Competencias</h3>
+                        <dl class="profile-toolset">
+                            <div>
+                                <dt>Web e interfaces</dt>
+                                <dd><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Fundamentos de Vue.js</li></ul></dd>
+                            </div>
+                            <div>
+                                <dt>Backend y datos</dt>
+                                <dd><ul><li>Node.js</li><li>Java</li><li>SQL</li><li>SQLite</li><li>MySQL</li><li>PostgreSQL</li><li>Fundamentos de PHP</li></ul></dd>
+                            </div>
+                            <div>
+                                <dt>Pruebas y herramientas</dt>
+                                <dd><ul><li>Mocha</li><li>Postman</li><li>Git</li><li>GitHub</li></ul></dd>
+                            </div>
+                        </dl>
+                    </section>
 
-                        <section class="profile-block" id="idiomas" aria-labelledby="idiomas-title">
-                            <h3 id="idiomas-title">Idiomas</h3>
-                            <dl class="language-list">
-                                <div><dt>Español y catalán</dt><dd>Nativos</dd></div>
-                                <div><dt>Inglés</dt><dd>B2</dd></div>
-                                <div><dt>Japonés</dt><dd>Básico</dd></div>
-                            </dl>
-                        </section>
-                    </div>
+                    <section class="profile-block profile-languages" id="idiomas" aria-labelledby="idiomas-title">
+                        <h3 id="idiomas-title">Idiomas</h3>
+                        <dl class="language-list">
+                            <div><dt>Español y catalán</dt><dd>Nativos</dd></div>
+                            <div><dt>Inglés</dt><dd>B2</dd></div>
+                            <div><dt>Japonés</dt><dd>Básico</dd></div>
+                        </dl>
+                    </section>
                 </div>
             </div>
         </section>

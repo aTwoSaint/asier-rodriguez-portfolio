@@ -12,7 +12,7 @@ La portada abre con mi nombre a pantalla completa. El brillo sigue al puntero y 
 
 Tras el monitor, el fondo funde a violeta para presentar aTwoSaint, mi marca musical. Los CDs 3D flotan, se abren al bajar y cambian de inclinación con el puntero. Los reflejos y la serigrafía de los discos se generan en el navegador.
 
-Los CDs se desvanecen mientras entra «Sobre mí». Dos piernas articuladas caminan por delante del título pintado en blanco y negro. El perfil permite saltar a experiencia, formación, competencias o idiomas y desplegar el flujo de la aplicación y las herramientas que uso.
+Los CDs se desvanecen mientras entra «Sobre mí». Un labrador negro 3D cruza por delante del título al ritmo del scroll. El perfil permite saltar a experiencia, formación, competencias o idiomas. Las tecnologías están a la vista y el flujo de la aplicación se puede desplegar.
 
 La fotografía de la intro es de William Rider-Rider, Passchendaele, 1917, fondo PA-002167 de Library and Archives Canada. [Ficha y licencia en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Second_Battle_of_Passchendaele_-_Barbed_wire_and_Mud.jpg).
 
@@ -32,7 +32,7 @@ js/monitor-scene.js                  Modelo 3D, iluminación y pantalla del moni
 js/saint.js                          Carga y movimiento de la escena de aTwoSaint
 js/saint-discs.js                    Geometría, serigrafía y reflejos de los CDs
 js/crossing.js                       Transición vinculada al scroll hacia Sobre mí
-js/walk-scene.js                     Modelo y articulación de la pierna
+js/dog-scene.js                      Modelo 3D del labrador y animación de la marcha
 js/vendor/                           Three.js 0.180.0 y su licencia MIT
 assets/                              Imágenes de los proyectos
 fonts/                               Tipografías con sus licencias

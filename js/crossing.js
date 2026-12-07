@@ -35,7 +35,7 @@ function render(time) {
     progress = settling ? progress + remaining * (1 - Math.exp(-delta / 90)) : target;
     lastTime = settling ? time : 0;
 
-    stage.style.setProperty('--walker-x', `${(progress * 145 - 22.5).toFixed(2)}%`);
+    stage.style.setProperty('--walker-x', `${(progress * 188 - 44).toFixed(2)}%`);
     const finish = smooth(clamp((progress - .82) / .18));
     stage.style.setProperty('--paper-settle', finish.toFixed(3));
     stage.style.setProperty('--paper-mix', `${(finish * 100).toFixed(2)}%`);
@@ -67,12 +67,12 @@ function resize() {
 function load() {
     if (loadStarted || motion.matches || !('WebGL2RenderingContext' in window)) return;
     loadStarted = true;
-    import('./walk-scene.js').then(({ createWalkScene }) => {
+    import('./dog-scene.js').then(({ createDogScene }) => {
         if (motion.matches) {
             loadStarted = false;
             return;
         }
-        scene = createWalkScene(canvas);
+        scene = createDogScene(canvas);
         canvas.hidden = false;
         resize();
     }).catch(() => {
